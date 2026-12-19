@@ -53,12 +53,22 @@ export interface GameGuide {
   region: string;
   summary: string;
   gyms: GymGuide[];
+  eliteFour: GymGuide[];
+  champion: ChampionGuide;
   routes: RouteGuide[];
   exclusives: {
     available: { pokemonId: number; name: string; locations: string[] }[];
     unavailable: { pokemonId: number; name: string; counterpartGame: string }[];
   };
   tips: GameTip[];
+}
+
+export interface ChampionGuide {
+  city: string;
+  leader: string;
+  baseTeam: GymMember[];
+  starterVariants: Record<'bulbasaur' | 'charmander' | 'squirtle', GymMember[]>;
+  tips: string;
 }
 
 // Carga dinámica de todos los JSON dentro de src/data/guides/
@@ -169,5 +179,27 @@ export function getTipsByGame(gameId: string, category?: string) {
     game: { id: guide.id, name: guide.name },
     categories,
     tips,
+  };
+}
+
+export function getLeagueByGame(gameId: string, starter?: string) {
+  const guide = getGuideOrThrow(gameId);
+  const validStarter =
+    starter === 'bulbasaur' || starter === 'charmander' || starter === 'squirtle'
+      ? starter
+      : null;
+
+  return {
+    game: { id: guide.id, name: guide.name, era: guide.era },
+    eliteFour: [...guide.eliteFour].sort((a, b) => a.order - b.order),
+    champion: {
+      ...guide.champion,
+      ...(validStarter && {
+        fullTeam: [
+          ...guide.champion.baseTeam,
+          ...guide.champion.starterVariants[validStarter],
+        ],
+      }),
+    },
   };
 }

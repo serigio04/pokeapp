@@ -17,8 +17,8 @@
         { "pokemonId": 74, "name": "Geodude", "level": 12 },
         { "pokemonId": 95, "name": "Onix", "level": 14 }
       ],
-      "recommendedTypes": ["water", "grass", "fighting"],
-      "tips": "Con Bulbasaur o Squirtle es sencillo. Si elegiste a Charmander, súbelo al nivel 13 para aprender Garra Metal o atrapa un Mankey en la Ruta 22."
+      "recommendedTypes": ["water", "grass", "fighting", "ground"],
+      "tips": "Con Bulbasaur o Squirtle es sencillo. Si elegiste a Charmander, súbelo al nivel 13 para aprender Garra Metal o atrapa un Mankey en la Ruta 22 (aprende Patada Baja al nivel 6)."
     },
     {
       "order": 2,
@@ -32,7 +32,7 @@
         { "pokemonId": 121, "name": "Starmie", "level": 21 }
       ],
       "recommendedTypes": ["grass", "electric"],
-      "tips": "Atrapa un Pikachu en el Bosque Verde o un Oddish en las Rutas 24/25 antes de entrar. Cuidado con la velocidad y recuperación de Starmie."
+      "tips": "Atrapa un Pikachu en el Bosque Verde o un Oddish en las Rutas 24 y 25 antes de entrar. Cuidado con la velocidad, Recuperación e Hidropulso (puede confundir) de Starmie."
     },
     {
       "order": 3,
@@ -47,9 +47,186 @@
         { "pokemonId": 26, "name": "Raichu", "level": 24 }
       ],
       "recommendedTypes": ["ground"],
-      "tips": "Antes de retarlo, entra a la Cueva Diglett (al este de Ciudad Carmín) y captura un Diglett o Dugtrio; son inmunes a todos sus ataques Eléctricos."
+      "tips": "Antes de retarlo, entra a la Cueva Diglett (al este de Ciudad Carmín) y captura un Diglett o Dugtrio; son inmunes a todos sus ataques Eléctricos. Cuidado con Doble Equipo en Raichu."
+    },
+    {
+      "order": 4,
+      "city": "Ciudad Azulona",
+      "leader": "Erika",
+      "specialtyType": "grass",
+      "badge": "Medalla Arcoíris",
+      "rewardTm": "MT19 (Gigadrenado)",
+      "team": [
+        { "pokemonId": 71, "name": "Victreebel", "level": 29 },
+        { "pokemonId": 114, "name": "Tangela", "level": 24 },
+        { "pokemonId": 45, "name": "Vileplume", "level": 29 }
+      ],
+      "recommendedTypes": ["fire", "flying", "ice", "psychic"],
+      "tips": "Requiere MO01 (Corte) para entrar. Victreebel y Vileplume son Planta/Veneno, así que los ataques Psíquico también son súper efectivos. Lleva objetos Antiparalizante y Antídoto."
+    },
+    {
+      "order": 5,
+      "city": "Ciudad Fucsia",
+      "leader": "Koga",
+      "specialtyType": "poison",
+      "badge": "Medalla Alma",
+      "rewardTm": "MT06 (Tóxico)",
+      "team": [
+        { "pokemonId": 109, "name": "Koffing", "level": 37 },
+        { "pokemonId": 89, "name": "Muk", "level": 39 },
+        { "pokemonId": 109, "name": "Koffing", "level": 37 },
+        { "pokemonId": 110, "name": "Weezing", "level": 43 }
+      ],
+      "recommendedTypes": ["psychic", "ground"],
+      "tips": "En Gen 3, Koffing y Weezing tienen la habilidad Levitación, por lo que Tierra solo funciona contra Muk. Usa Psíquico para barrer el gimnasio y lleva Cura Total para Tóxico y Autodestrucción."
+    },
+    {
+      "order": 6,
+      "city": "Ciudad Azafrán",
+      "leader": "Sabrina",
+      "specialtyType": "psychic",
+      "badge": "Medalla Pantano",
+      "rewardTm": "MT04 (Paz Mental)",
+      "team": [
+        { "pokemonId": 64, "name": "Kadabra", "level": 38 },
+        { "pokemonId": 122, "name": "Mr. Mime", "level": 37 },
+        { "pokemonId": 49, "name": "Venomoth", "level": 38 },
+        { "pokemonId": 65, "name": "Alakazam", "level": 43 }
+      ],
+      "recommendedTypes": ["bug", "ghost", "dark"],
+      "tips": "Kadabra y Alakazam tienen muy poca Defensa física. En Gen 3 los ataques Fantasma y Bicho son físicos, así que un Snorlax o un atacante físico con Bola Sombra resuelve rápido. Evita dejar que Alakazam use Paz Mental."
+    },
+    {
+      "order": 7,
+      "city": "Isla Canela",
+      "leader": "Blaine",
+      "specialtyType": "fire",
+      "badge": "Medalla Volcán",
+      "rewardTm": "MT38 (Llamarada)",
+      "team": [
+        { "pokemonId": 58, "name": "Growlithe", "level": 42 },
+        { "pokemonId": 77, "name": "Ponyta", "level": 40 },
+        { "pokemonId": 78, "name": "Rapidash", "level": 42 },
+        { "pokemonId": 59, "name": "Arcanine", "level": 47 }
+      ],
+      "recommendedTypes": ["water", "ground", "rock"],
+      "tips": "Puedes evitar los combates contra entrenadores respondiendo correctamente a las máquinas de preguntas. Lleva un Pokémon de tipo Agua con Surf; si aún necesitas uno bueno, puedes pescar o recibir a Lapras en Silph S.A."
+    },
+    {
+      "order": 8,
+      "city": "Ciudad Verde",
+      "leader": "Giovanni",
+      "specialtyType": "ground",
+      "badge": "Medalla Tierra",
+      "rewardTm": "MT26 (Terremoto)",
+      "team": [
+        { "pokemonId": 111, "name": "Rhyhorn", "level": 45 },
+        { "pokemonId": 51, "name": "Dugtrio", "level": 42 },
+        { "pokemonId": 31, "name": "Nidoqueen", "level": 44 },
+        { "pokemonId": 34, "name": "Nidoking", "level": 45 },
+        { "pokemonId": 111, "name": "Rhyhorn", "level": 50 }
+      ],
+      "recommendedTypes": ["water", "grass", "ice"],
+      "tips": "Surf y Rayo Hielo destrozan a todo su equipo (los dos Rhyhorn reciben daño x4 de Agua y Planta). Nota curiosa de Rojo Fuego: su último Pokémon es un Rhyhorn nivel 50, no un Rhydon como en Rojo/Azul."
     }
   ],
+  "eliteFour": [
+    {
+      "order": 1,
+      "city": "Meseta Añil",
+      "leader": "Lorelei",
+      "specialtyType": "ice",
+      "badge": "Alto Mando (1/4)",
+      "rewardTm": "Ninguna",
+      "team": [
+        { "pokemonId": 87, "name": "Dewgong", "level": 52 },
+        { "pokemonId": 91, "name": "Cloyster", "level": 51 },
+        { "pokemonId": 80, "name": "Slowbro", "level": 52 },
+        { "pokemonId": 124, "name": "Jynx", "level": 54 },
+        { "pokemonId": 131, "name": "Lapras", "level": 54 }
+      ],
+      "recommendedTypes": ["electric", "fighting", "rock", "grass"],
+      "tips": "Salvo Jynx, todo su equipo es Agua/Hielo o Agua/Psíquico, por lo que Rayo (Jolteon, Zapdos o Raichu) es tu mejor aliado. Contra Jynx prioriza ataques físicos fuertes de Fuego, Roca o Lucha porque su Defensa es muy baja."
+    },
+    {
+      "order": 2,
+      "city": "Meseta Añil",
+      "leader": "Bruno",
+      "specialtyType": "fighting",
+      "badge": "Alto Mando (2/4)",
+      "rewardTm": "Ninguna",
+      "team": [
+        { "pokemonId": 95, "name": "Onix", "level": 51 },
+        { "pokemonId": 107, "name": "Hitmonchan", "level": 53 },
+        { "pokemonId": 106, "name": "Hitmonlee", "level": 53 },
+        { "pokemonId": 95, "name": "Onix", "level": 54 },
+        { "pokemonId": 68, "name": "Machamp", "level": 56 }
+      ],
+      "recommendedTypes": ["psychic", "flying", "water", "grass"],
+      "tips": "Sus dos Onix caen de un solo Surf o ataque de Planta (daño x4). Para Hitmonchan, Hitmonlee y Machamp usa Psíquico o Volador; cuidado con Contraataque si decides pegarle a Machamp con ataques físicos."
+    },
+    {
+      "order": 3,
+      "city": "Meseta Añil",
+      "leader": "Agatha",
+      "specialtyType": "ghost",
+      "badge": "Alto Mando (3/4)",
+      "rewardTm": "Ninguna",
+      "team": [
+        { "pokemonId": 94, "name": "Gengar", "level": 54 },
+        { "pokemonId": 42, "name": "Golbat", "level": 54 },
+        { "pokemonId": 93, "name": "Haunter", "level": 53 },
+        { "pokemonId": 24, "name": "Arbok", "level": 56 },
+        { "pokemonId": 94, "name": "Gengar", "level": 58 }
+      ],
+      "recommendedTypes": ["psychic", "ghost", "dark"],
+      "tips": "Todo su equipo es de tipo Veneno (incluido Arbok y Golbat), así que Psíquico es súper efectivo contra los 5. Ojo: Haunter y ambos Gengar tienen Levitación en Gen 3, por lo que Tierra solo afecta a Arbok. Lleva objetos para despertar."
+    },
+    {
+      "order": 4,
+      "city": "Meseta Añil",
+      "leader": "Lance",
+      "specialtyType": "dragon",
+      "badge": "Alto Mando (4/4)",
+      "rewardTm": "Ninguna",
+      "team": [
+        { "pokemonId": 130, "name": "Gyarados", "level": 56 },
+        { "pokemonId": 148, "name": "Dragonair", "level": 54 },
+        { "pokemonId": 148, "name": "Dragonair", "level": 54 },
+        { "pokemonId": 142, "name": "Aerodactyl", "level": 58 },
+        { "pokemonId": 149, "name": "Dragonite", "level": 60 }
+      ],
+      "recommendedTypes": ["ice", "electric", "rock", "dragon"],
+      "tips": "Rayo Hielo cubre a ambos Dragonair (x2), a Aerodactyl (x2) y a Dragonite (x4). Para Gyarados usa Eléctrico (x4) y evita abrir con atacantes físicos débiles porque tiene Intimidación."
+    }
+  ],
+  "champion": {
+    "city": "Meseta Añil",
+    "leader": "Campeón (Rival / Azul)",
+    "baseTeam": [
+      { "pokemonId": 18, "name": "Pidgeot", "level": 59 },
+      { "pokemonId": 65, "name": "Alakazam", "level": 57 },
+      { "pokemonId": 112, "name": "Rhydon", "level": 59 }
+    ],
+    "starterVariants": {
+      "bulbasaur": [
+        { "pokemonId": 103, "name": "Exeggutor", "level": 59 },
+        { "pokemonId": 130, "name": "Gyarados", "level": 61 },
+        { "pokemonId": 6, "name": "Charizard", "level": 63 }
+      ],
+      "charmander": [
+        { "pokemonId": 59, "name": "Arcanine", "level": 59 },
+        { "pokemonId": 103, "name": "Exeggutor", "level": 61 },
+        { "pokemonId": 9, "name": "Blastoise", "level": 63 }
+      ],
+      "squirtle": [
+        { "pokemonId": 130, "name": "Gyarados", "level": 59 },
+        { "pokemonId": 59, "name": "Arcanine", "level": 61 },
+        { "pokemonId": 3, "name": "Venusaur", "level": 63 }
+      ]
+    },
+    "tips": "Guarda tus Restaurar Todo y Revivir tras vencer a Lance. El equipo fijo cae con Eléctrico/Roca (Pidgeot), Agua/Planta x4 (Rhydon) y ataques físicos potentes (Alakazam). El trío restante depende de tu Pokémon inicial."
+  },
   "routes": [
     {
       "id": "bosque-verde",

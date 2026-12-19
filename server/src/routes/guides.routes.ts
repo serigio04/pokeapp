@@ -79,4 +79,14 @@ router.get('/:gameId/tips', (req, res) => {
   }
 });
 
+// GET /api/guides/rojo-fuego/league?starter=charmander
+router.get('/:gameId/league', (req, res) => {
+  const starter = typeof req.query.starter === 'string' ? req.query.starter.toLowerCase() : undefined;
+  try {
+    res.json(getLeagueByGame(req.params.gameId, starter));
+  } catch (error) {
+    res.status(404).json({ error: error instanceof Error ? error.message : 'Guía no encontrada' });
+  }
+});
+
 export default router;
