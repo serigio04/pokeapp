@@ -229,15 +229,14 @@
   },
   "routes": [
     {
-      "id": "bosque-verde",
-      "name": "Bosque Verde",
-      "order": 3,
-      "connectsTo": ["Ruta 2 (Sur)", "Ruta 2 (Norte)"],
+      "id": "ruta-1",
+      "name": "Ruta 1",
+      "order": 1,
+      "connectsTo": ["Pueblo Paleta", "Ciudad Verde"],
       "requiredHm": [],
       "encounters": [
-        { "pokemonId": 10, "name": "Caterpie", "method": "Hierba alta", "minLevel": 3, "maxLevel": 5, "rate": "40%" },
-        { "pokemonId": 13, "name": "Weedle", "method": "Hierba alta", "minLevel": 3, "maxLevel": 5, "rate": "40%" },
-        { "pokemonId": 25, "name": "Pikachu", "method": "Hierba alta", "minLevel": 3, "maxLevel": 5, "rate": "5%", "notes": "Excelente opción temprana contra Misty." }
+        { "pokemonId": 16, "name": "Pidgey", "method": "Hierba alta", "minLevel": 2, "maxLevel": 5, "rate": "50%" },
+        { "pokemonId": 19, "name": "Rattata", "method": "Hierba alta", "minLevel": 2, "maxLevel": 4, "rate": "50%" }
       ]
     },
     {
@@ -253,14 +252,473 @@
       ]
     },
     {
+      "id": "ruta-2",
+      "name": "Ruta 2",
+      "order": 3,
+      "connectsTo": ["Ciudad Verde", "Bosque Verde", "Ciudad Plateada", "Cueva Diglett (Este)"],
+      "requiredHm": [],
+      "encounters": [
+        { "pokemonId": 16, "name": "Pidgey", "method": "Hierba alta", "minLevel": 2, "maxLevel": 5, "rate": "45%" },
+        { "pokemonId": 19, "name": "Rattata", "method": "Hierba alta", "minLevel": 2, "maxLevel": 5, "rate": "45%" },
+        { "pokemonId": 10, "name": "Caterpie", "method": "Hierba alta", "minLevel": 4, "maxLevel": 5, "rate": "5%" },
+        { "pokemonId": 13, "name": "Weedle", "method": "Hierba alta", "minLevel": 4, "maxLevel": 5, "rate": "5%", "notes": "El camino este (hacia la casa de MO05 Destello) requiere MO01 Corte." }
+      ]
+    },
+    {
+      "id": "bosque-verde",
+      "name": "Bosque Verde",
+      "order": 4,
+      "connectsTo": ["Ruta 2 (Sur)", "Ruta 2 (Norte)"],
+      "requiredHm": [],
+      "encounters": [
+        { "pokemonId": 10, "name": "Caterpie", "method": "Hierba alta", "minLevel": 3, "maxLevel": 5, "rate": "40%" },
+        { "pokemonId": 13, "name": "Weedle", "method": "Hierba alta", "minLevel": 3, "maxLevel": 5, "rate": "40%" },
+        { "pokemonId": 11, "name": "Metapod", "method": "Hierba alta", "minLevel": 4, "maxLevel": 6, "rate": "10%" },
+        { "pokemonId": 14, "name": "Kakuna", "method": "Hierba alta", "minLevel": 4, "maxLevel": 6, "rate": "5%" },
+        { "pokemonId": 25, "name": "Pikachu", "method": "Hierba alta", "minLevel": 3, "maxLevel": 5, "rate": "5%", "notes": "Excelente opción temprana contra Misty." }
+      ]
+    },
+    {
+      "id": "ruta-3",
+      "name": "Ruta 3",
+      "order": 5,
+      "connectsTo": ["Ciudad Plateada", "Monte Moon", "Ruta 4"],
+      "requiredHm": [],
+      "encounters": [
+        { "pokemonId": 21, "name": "Spearow", "method": "Hierba alta", "minLevel": 6, "maxLevel": 8, "rate": "35%" },
+        { "pokemonId": 16, "name": "Pidgey", "method": "Hierba alta", "minLevel": 6, "maxLevel": 7, "rate": "30%" },
+        { "pokemonId": 32, "name": "Nidoran♂", "method": "Hierba alta", "minLevel": 6, "maxLevel": 7, "rate": "14%", "notes": "Frecuente en Rojo Fuego (Nidoran♀ es raro)." },
+        { "pokemonId": 39, "name": "Jigglypuff", "method": "Hierba alta", "minLevel": 3, "maxLevel": 7, "rate": "10%" },
+        { "pokemonId": 56, "name": "Mankey", "method": "Hierba alta", "minLevel": 7, "maxLevel": 7, "rate": "10%" },
+        { "pokemonId": 29, "name": "Nidoran♀", "method": "Hierba alta", "minLevel": 6, "maxLevel": 6, "rate": "1%" }
+      ]
+    },
+    {
+      "id": "monte-moon",
+      "name": "Monte Moon",
+      "order": 6,
+      "connectsTo": ["Ruta 3", "Ruta 4"],
+      "requiredHm": [],
+      "encounters": [
+        { "pokemonId": 41, "name": "Zubat", "method": "Cueva (1F)", "minLevel": 7, "maxLevel": 10, "rate": "69%" },
+        { "pokemonId": 74, "name": "Geodude", "method": "Cueva (1F)", "minLevel": 7, "maxLevel": 9, "rate": "25%" },
+        { "pokemonId": 46, "name": "Paras", "method": "Cueva (1F)", "minLevel": 8, "maxLevel": 8, "rate": "5%", "notes": "En el sótano B1F aparece con un 100% de probabilidad (niveles 5-10)." },
+        { "pokemonId": 35, "name": "Clefairy", "method": "Cueva (1F)", "minLevel": 8, "maxLevel": 8, "rate": "1%", "notes": "En B2F sube al 6% (niveles 10-12)." }
+      ]
+    },
+    {
+      "id": "ruta-4",
+      "name": "Ruta 4",
+      "order": 7,
+      "connectsTo": ["Monte Moon", "Ciudad Celeste"],
+      "requiredHm": [],
+      "encounters": [
+        { "pokemonId": 19, "name": "Rattata", "method": "Hierba alta", "minLevel": 8, "maxLevel": 12, "rate": "35%" },
+        { "pokemonId": 21, "name": "Spearow", "method": "Hierba alta", "minLevel": 8, "maxLevel": 12, "rate": "35%" },
+        { "pokemonId": 23, "name": "Ekans", "method": "Hierba alta", "minLevel": 6, "maxLevel": 12, "rate": "25%", "notes": "Exclusivo de Rojo Fuego." },
+        { "pokemonId": 56, "name": "Mankey", "method": "Hierba alta", "minLevel": 10, "maxLevel": 12, "rate": "5%" },
+        { "pokemonId": 129, "name": "Magikarp", "method": "Compra (Centro Pokémon)", "minLevel": 5, "maxLevel": 5, "rate": "100%", "notes": "Cuesta 500 Pokédólares; evoluciona a Gyarados al nivel 20." }
+      ]
+    },
+    {
+      "id": "ruta-24",
+      "name": "Ruta 24",
+      "order": 8,
+      "connectsTo": ["Ciudad Celeste", "Ruta 25"],
+      "requiredHm": [],
+      "encounters": [
+        { "pokemonId": 43, "name": "Oddish", "method": "Hierba alta", "minLevel": 12, "maxLevel": 14, "rate": "25%", "notes": "Exclusivo de Rojo Fuego; gran opción contra Misty." },
+        { "pokemonId": 10, "name": "Caterpie", "method": "Hierba alta", "minLevel": 7, "maxLevel": 7, "rate": "20%" },
+        { "pokemonId": 13, "name": "Weedle", "method": "Hierba alta", "minLevel": 7, "maxLevel": 7, "rate": "20%" },
+        { "pokemonId": 16, "name": "Pidgey", "method": "Hierba alta", "minLevel": 11, "maxLevel": 13, "rate": "15%" },
+        { "pokemonId": 63, "name": "Abra", "method": "Hierba alta", "minLevel": 8, "maxLevel": 12, "rate": "15%", "notes": "Usa Teletransporte en el primer turno; duérmelo o lanza una Superball." },
+        { "pokemonId": 11, "name": "Metapod", "method": "Hierba alta", "minLevel": 8, "maxLevel": 8, "rate": "4%" },
+        { "pokemonId": 14, "name": "Kakuna", "method": "Hierba alta", "minLevel": 8, "maxLevel": 8, "rate": "1%" }
+      ]
+    },
+    {
+      "id": "ruta-25",
+      "name": "Ruta 25",
+      "order": 9,
+      "connectsTo": ["Ruta 24", "Casa de Bill"],
+      "requiredHm": [],
+      "encounters": [
+        { "pokemonId": 43, "name": "Oddish", "method": "Hierba alta", "minLevel": 12, "maxLevel": 14, "rate": "25%" },
+        { "pokemonId": 10, "name": "Caterpie", "method": "Hierba alta", "minLevel": 7, "maxLevel": 7, "rate": "20%" },
+        { "pokemonId": 13, "name": "Weedle", "method": "Hierba alta", "minLevel": 7, "maxLevel": 7, "rate": "20%" },
+        { "pokemonId": 16, "name": "Pidgey", "method": "Hierba alta", "minLevel": 11, "maxLevel": 13, "rate": "15%" },
+        { "pokemonId": 63, "name": "Abra", "method": "Hierba alta", "minLevel": 8, "maxLevel": 12, "rate": "15%" },
+        { "pokemonId": 11, "name": "Metapod", "method": "Hierba alta", "minLevel": 8, "maxLevel": 8, "rate": "4%" },
+        { "pokemonId": 14, "name": "Kakuna", "method": "Hierba alta", "minLevel": 8, "maxLevel": 8, "rate": "1%" }
+      ]
+    },
+    {
+      "id": "ruta-5",
+      "name": "Ruta 5",
+      "order": 10,
+      "connectsTo": ["Ciudad Celeste", "Ciudad Azafrán", "Ruta 6 (Vía subterránea)"],
+      "requiredHm": [],
+      "encounters": [
+        { "pokemonId": 16, "name": "Pidgey", "method": "Hierba alta", "minLevel": 13, "maxLevel": 16, "rate": "40%" },
+        { "pokemonId": 43, "name": "Oddish", "method": "Hierba alta", "minLevel": 13, "maxLevel": 16, "rate": "35%" },
+        { "pokemonId": 52, "name": "Meowth", "method": "Hierba alta", "minLevel": 10, "maxLevel": 16, "rate": "25%", "notes": "Útil con habilidad Recogida y Día de Pago." }
+      ]
+    },
+    {
+      "id": "ruta-6",
+      "name": "Ruta 6",
+      "order": 11,
+      "connectsTo": ["Ruta 5 (Vía subterránea)", "Ciudad Azafrán", "Ciudad Carmín"],
+      "requiredHm": [],
+      "encounters": [
+        { "pokemonId": 16, "name": "Pidgey", "method": "Hierba alta", "minLevel": 13, "maxLevel": 16, "rate": "40%" },
+        { "pokemonId": 43, "name": "Oddish", "method": "Hierba alta", "minLevel": 13, "maxLevel": 16, "rate": "35%" },
+        { "pokemonId": 52, "name": "Meowth", "method": "Hierba alta", "minLevel": 10, "maxLevel": 16, "rate": "25%" }
+      ]
+    },
+    {
+      "id": "ruta-11",
+      "name": "Ruta 11",
+      "order": 12,
+      "connectsTo": ["Ciudad Carmín", "Cueva Diglett", "Ruta 12"],
+      "requiredHm": [],
+      "encounters": [
+        { "pokemonId": 23, "name": "Ekans", "method": "Hierba alta", "minLevel": 12, "maxLevel": 15, "rate": "40%" },
+        { "pokemonId": 21, "name": "Spearow", "method": "Hierba alta", "minLevel": 13, "maxLevel": 17, "rate": "35%" },
+        { "pokemonId": 96, "name": "Drowzee", "method": "Hierba alta", "minLevel": 9, "maxLevel": 15, "rate": "25%" }
+      ]
+    },
+    {
       "id": "cueva-diglett",
       "name": "Cueva Diglett",
-      "order": 10,
+      "order": 13,
       "connectsTo": ["Ciudad Carmín", "Ruta 2 (Este)"],
       "requiredHm": [],
       "encounters": [
         { "pokemonId": 50, "name": "Diglett", "method": "Cueva", "minLevel": 15, "maxLevel": 22, "rate": "95%" },
         { "pokemonId": 51, "name": "Dugtrio", "method": "Cueva", "minLevel": 29, "maxLevel": 31, "rate": "5%", "notes": "Nivel muy alto para esta etapa; resuelve el 3er gimnasio solo." }
+      ]
+    },
+    {
+      "id": "ruta-9",
+      "name": "Ruta 9",
+      "order": 14,
+      "connectsTo": ["Ciudad Celeste", "Ruta 10"],
+      "requiredHm": ["MO01 (Corte)"],
+      "encounters": [
+        { "pokemonId": 19, "name": "Rattata", "method": "Hierba alta", "minLevel": 14, "maxLevel": 17, "rate": "40%" },
+        { "pokemonId": 21, "name": "Spearow", "method": "Hierba alta", "minLevel": 13, "maxLevel": 17, "rate": "35%" },
+        { "pokemonId": 23, "name": "Ekans", "method": "Hierba alta", "minLevel": 11, "maxLevel": 17, "rate": "25%" }
+      ]
+    },
+    {
+      "id": "ruta-10",
+      "name": "Ruta 10",
+      "order": 15,
+      "connectsTo": ["Ruta 9", "Túnel Roca", "Pueblo Lavanda", "Central Energía"],
+      "requiredHm": [],
+      "encounters": [
+        { "pokemonId": 100, "name": "Voltorb", "method": "Hierba alta", "minLevel": 14, "maxLevel": 17, "rate": "40%" },
+        { "pokemonId": 21, "name": "Spearow", "method": "Hierba alta", "minLevel": 13, "maxLevel": 17, "rate": "35%" },
+        { "pokemonId": 23, "name": "Ekans", "method": "Hierba alta", "minLevel": 11, "maxLevel": 17, "rate": "25%" }
+      ]
+    },
+    {
+      "id": "tunel-roca",
+      "name": "Túnel Roca",
+      "order": 16,
+      "connectsTo": ["Ruta 10 (Norte)", "Ruta 10 (Sur)", "Pueblo Lavanda"],
+      "requiredHm": ["MO05 (Destello)"],
+      "encounters": [
+        { "pokemonId": 74, "name": "Geodude", "method": "Cueva (1F)", "minLevel": 15, "maxLevel": 17, "rate": "35%" },
+        { "pokemonId": 41, "name": "Zubat", "method": "Cueva (1F)", "minLevel": 15, "maxLevel": 16, "rate": "30%" },
+        { "pokemonId": 66, "name": "Machop", "method": "Cueva (1F)", "minLevel": 16, "maxLevel": 17, "rate": "15%" },
+        { "pokemonId": 56, "name": "Mankey", "method": "Cueva (1F)", "minLevel": 16, "maxLevel": 17, "rate": "15%" },
+        { "pokemonId": 95, "name": "Onix", "method": "Cueva (1F)", "minLevel": 13, "maxLevel": 15, "rate": "5%", "notes": "Destello es opcional técnicamente, pero muy recomendable. En B1F Onix sube al 10%." }
+      ]
+    },
+    {
+      "id": "ruta-8",
+      "name": "Ruta 8",
+      "order": 17,
+      "connectsTo": ["Pueblo Lavanda", "Ciudad Azafrán", "Ruta 7 (Vía subterránea)"],
+      "requiredHm": [],
+      "encounters": [
+        { "pokemonId": 16, "name": "Pidgey", "method": "Hierba alta", "minLevel": 18, "maxLevel": 20, "rate": "30%" },
+        { "pokemonId": 52, "name": "Meowth", "method": "Hierba alta", "minLevel": 18, "maxLevel": 20, "rate": "30%" },
+        { "pokemonId": 23, "name": "Ekans", "method": "Hierba alta", "minLevel": 17, "maxLevel": 19, "rate": "20%" },
+        { "pokemonId": 58, "name": "Growlithe", "method": "Hierba alta", "minLevel": 15, "maxLevel": 18, "rate": "20%", "notes": "Exclusivo de Rojo Fuego; evoluciona con Piedra Fuego." }
+      ]
+    },
+    {
+      "id": "ruta-7",
+      "name": "Ruta 7",
+      "order": 18,
+      "connectsTo": ["Ruta 8 (Vía subterránea)", "Ciudad Azafrán", "Ciudad Azulona"],
+      "requiredHm": [],
+      "encounters": [
+        { "pokemonId": 52, "name": "Meowth", "method": "Hierba alta", "minLevel": 17, "maxLevel": 20, "rate": "40%" },
+        { "pokemonId": 16, "name": "Pidgey", "method": "Hierba alta", "minLevel": 19, "maxLevel": 22, "rate": "30%" },
+        { "pokemonId": 43, "name": "Oddish", "method": "Hierba alta", "minLevel": 19, "maxLevel": 22, "rate": "20%" },
+        { "pokemonId": 58, "name": "Growlithe", "method": "Hierba alta", "minLevel": 18, "maxLevel": 20, "rate": "10%" }
+      ]
+    },
+    {
+      "id": "torre-pokemon",
+      "name": "Torre Pokémon",
+      "order": 19,
+      "connectsTo": ["Pueblo Lavanda"],
+      "requiredHm": [],
+      "encounters": [
+        { "pokemonId": 92, "name": "Gastly", "method": "Torre (3F-5F)", "minLevel": 13, "maxLevel": 19, "rate": "90%", "notes": "Necesitas el Scope Silph (Casino de Ciudad Azulona) para identificarlos y capturarlos." },
+        { "pokemonId": 104, "name": "Cubone", "method": "Torre (3F-5F)", "minLevel": 15, "maxLevel": 17, "rate": "9%" },
+        { "pokemonId": 93, "name": "Haunter", "method": "Torre (3F-5F)", "minLevel": 20, "maxLevel": 20, "rate": "1%", "notes": "En los pisos 6F y 7F sube al 6% (niveles 20-25)." }
+      ]
+    },
+    {
+      "id": "ruta-12",
+      "name": "Ruta 12",
+      "order": 20,
+      "connectsTo": ["Pueblo Lavanda", "Ruta 11", "Ruta 13"],
+      "requiredHm": [],
+      "encounters": [
+        { "pokemonId": 43, "name": "Oddish", "method": "Hierba alta", "minLevel": 22, "maxLevel": 26, "rate": "35%" },
+        { "pokemonId": 48, "name": "Venonat", "method": "Hierba alta", "minLevel": 24, "maxLevel": 26, "rate": "30%" },
+        { "pokemonId": 16, "name": "Pidgey", "method": "Hierba alta", "minLevel": 23, "maxLevel": 27, "rate": "30%" },
+        { "pokemonId": 44, "name": "Gloom", "method": "Hierba alta", "minLevel": 28, "maxLevel": 28, "rate": "5%" },
+        { "pokemonId": 143, "name": "Snorlax", "method": "Encuentro fijo", "minLevel": 30, "maxLevel": 30, "rate": "100%", "notes": "Requiere Poké Flauta (Sr. Fuji en Pueblo Lavanda). Solo hay 2 Snorlax en todo el juego." }
+      ]
+    },
+    {
+      "id": "ruta-13",
+      "name": "Ruta 13",
+      "order": 21,
+      "connectsTo": ["Ruta 12", "Ruta 14"],
+      "requiredHm": [],
+      "encounters": [
+        { "pokemonId": 43, "name": "Oddish", "method": "Hierba alta", "minLevel": 22, "maxLevel": 26, "rate": "35%" },
+        { "pokemonId": 48, "name": "Venonat", "method": "Hierba alta", "minLevel": 24, "maxLevel": 26, "rate": "30%" },
+        { "pokemonId": 16, "name": "Pidgey", "method": "Hierba alta", "minLevel": 25, "maxLevel": 27, "rate": "20%" },
+        { "pokemonId": 44, "name": "Gloom", "method": "Hierba alta", "minLevel": 28, "maxLevel": 28, "rate": "5%" },
+        { "pokemonId": 17, "name": "Pidgeotto", "method": "Hierba alta", "minLevel": 29, "maxLevel": 29, "rate": "5%" },
+        { "pokemonId": 132, "name": "Ditto", "method": "Hierba alta", "minLevel": 25, "maxLevel": 25, "rate": "5%" }
+      ]
+    },
+    {
+      "id": "ruta-14",
+      "name": "Ruta 14",
+      "order": 22,
+      "connectsTo": ["Ruta 13", "Ruta 15"],
+      "requiredHm": [],
+      "encounters": [
+        { "pokemonId": 43, "name": "Oddish", "method": "Hierba alta", "minLevel": 22, "maxLevel": 26, "rate": "35%" },
+        { "pokemonId": 48, "name": "Venonat", "method": "Hierba alta", "minLevel": 24, "maxLevel": 26, "rate": "30%" },
+        { "pokemonId": 132, "name": "Ditto", "method": "Hierba alta", "minLevel": 23, "maxLevel": 23, "rate": "15%" },
+        { "pokemonId": 16, "name": "Pidgey", "method": "Hierba alta", "minLevel": 27, "maxLevel": 27, "rate": "10%" },
+        { "pokemonId": 44, "name": "Gloom", "method": "Hierba alta", "minLevel": 30, "maxLevel": 30, "rate": "5%" },
+        { "pokemonId": 17, "name": "Pidgeotto", "method": "Hierba alta", "minLevel": 29, "maxLevel": 29, "rate": "5%" }
+      ]
+    },
+    {
+      "id": "ruta-15",
+      "name": "Ruta 15",
+      "order": 23,
+      "connectsTo": ["Ruta 14", "Ciudad Fucsia"],
+      "requiredHm": [],
+      "encounters": [
+        { "pokemonId": 43, "name": "Oddish", "method": "Hierba alta", "minLevel": 22, "maxLevel": 26, "rate": "35%" },
+        { "pokemonId": 48, "name": "Venonat", "method": "Hierba alta", "minLevel": 24, "maxLevel": 26, "rate": "30%" },
+        { "pokemonId": 132, "name": "Ditto", "method": "Hierba alta", "minLevel": 23, "maxLevel": 23, "rate": "15%" },
+        { "pokemonId": 16, "name": "Pidgey", "method": "Hierba alta", "minLevel": 25, "maxLevel": 27, "rate": "10%" },
+        { "pokemonId": 44, "name": "Gloom", "method": "Hierba alta", "minLevel": 28, "maxLevel": 30, "rate": "5%" },
+        { "pokemonId": 17, "name": "Pidgeotto", "method": "Hierba alta", "minLevel": 29, "maxLevel": 29, "rate": "5%" }
+      ]
+    },
+    {
+      "id": "ruta-16",
+      "name": "Ruta 16",
+      "order": 24,
+      "connectsTo": ["Ciudad Azulona", "Ruta 17 (Camino de Bicis)"],
+      "requiredHm": [],
+      "encounters": [
+        { "pokemonId": 84, "name": "Doduo", "method": "Hierba alta", "minLevel": 18, "maxLevel": 22, "rate": "35%" },
+        { "pokemonId": 19, "name": "Rattata", "method": "Hierba alta", "minLevel": 18, "maxLevel": 22, "rate": "30%" },
+        { "pokemonId": 21, "name": "Spearow", "method": "Hierba alta", "minLevel": 20, "maxLevel": 22, "rate": "30%" },
+        { "pokemonId": 20, "name": "Raticate", "method": "Hierba alta", "minLevel": 23, "maxLevel": 25, "rate": "5%" },
+        { "pokemonId": 143, "name": "Snorlax", "method": "Encuentro fijo", "minLevel": 30, "maxLevel": 30, "rate": "100%", "notes": "Requiere Poké Flauta. Corta el arbusto al norte con MO01 Corte para recoger la MO02 (Vuelo)." }
+      ]
+    },
+    {
+      "id": "ruta-17",
+      "name": "Ruta 17 (Camino de Bicis)",
+      "order": 25,
+      "connectsTo": ["Ruta 16", "Ruta 18"],
+      "requiredHm": [],
+      "encounters": [
+        { "pokemonId": 84, "name": "Doduo", "method": "Hierba alta", "minLevel": 24, "maxLevel": 28, "rate": "35%" },
+        { "pokemonId": 21, "name": "Spearow", "method": "Hierba alta", "minLevel": 20, "maxLevel": 22, "rate": "30%" },
+        { "pokemonId": 20, "name": "Raticate", "method": "Hierba alta", "minLevel": 25, "maxLevel": 29, "rate": "25%" },
+        { "pokemonId": 19, "name": "Rattata", "method": "Hierba alta", "minLevel": 22, "maxLevel": 22, "rate": "5%" },
+        { "pokemonId": 22, "name": "Fearow", "method": "Hierba alta", "minLevel": 25, "maxLevel": 27, "rate": "5%" }
+      ]
+    },
+    {
+      "id": "ruta-18",
+      "name": "Ruta 18",
+      "order": 26,
+      "connectsTo": ["Ruta 17", "Ciudad Fucsia"],
+      "requiredHm": [],
+      "encounters": [
+        { "pokemonId": 84, "name": "Doduo", "method": "Hierba alta", "minLevel": 24, "maxLevel": 28, "rate": "35%" },
+        { "pokemonId": 21, "name": "Spearow", "method": "Hierba alta", "minLevel": 20, "maxLevel": 22, "rate": "30%" },
+        { "pokemonId": 20, "name": "Raticate", "method": "Hierba alta", "minLevel": 25, "maxLevel": 29, "rate": "15%" },
+        { "pokemonId": 22, "name": "Fearow", "method": "Hierba alta", "minLevel": 25, "maxLevel": 27, "rate": "15%" },
+        { "pokemonId": 19, "name": "Rattata", "method": "Hierba alta", "minLevel": 22, "maxLevel": 22, "rate": "5%" }
+      ]
+    },
+    {
+      "id": "zona-safari",
+      "name": "Zona Safari",
+      "order": 27,
+      "connectsTo": ["Ciudad Fucsia"],
+      "requiredHm": [],
+      "encounters": [
+        { "pokemonId": 102, "name": "Exeggcute", "method": "Hierba alta (Todas las áreas)", "minLevel": 23, "maxLevel": 27, "rate": "20%" },
+        { "pokemonId": 111, "name": "Rhyhorn", "method": "Hierba alta (Área Central y Norte)", "minLevel": 25, "maxLevel": 26, "rate": "20%" },
+        { "pokemonId": 123, "name": "Scyther", "method": "Hierba alta (Área Este)", "minLevel": 23, "maxLevel": 25, "rate": "4%", "notes": "Exclusivo de Rojo Fuego. En el Área Norte baja al 1%." },
+        { "pokemonId": 113, "name": "Chansey", "method": "Hierba alta (Área Norte)", "minLevel": 23, "maxLevel": 23, "rate": "4%", "notes": "En el Área Central baja al 1%." },
+        { "pokemonId": 115, "name": "Kangaskhan", "method": "Hierba alta (Área Este)", "minLevel": 25, "maxLevel": 25, "rate": "4%", "notes": "En el Área Oeste baja al 1%." },
+        { "pokemonId": 128, "name": "Tauros", "method": "Hierba alta (Área Oeste)", "minLevel": 25, "maxLevel": 25, "rate": "4%", "notes": "En el Área Norte baja al 1%." },
+        { "pokemonId": 147, "name": "Dratini", "method": "Caña Buena", "minLevel": 15, "maxLevel": 15, "rate": "40%", "notes": "Dentro de la Zona Safari obtienes la MO03 (Surf) y los Dientes de Oro (para MO04 Fuerza)." }
+      ]
+    },
+    {
+      "id": "central-energia",
+      "name": "Central Energía",
+      "order": 28,
+      "connectsTo": ["Ruta 10"],
+      "requiredHm": ["MO03 (Surf)"],
+      "encounters": [
+        { "pokemonId": 100, "name": "Voltorb", "method": "Interior", "minLevel": 22, "maxLevel": 25, "rate": "30%" },
+        { "pokemonId": 81, "name": "Magnemite", "method": "Interior", "minLevel": 22, "maxLevel": 25, "rate": "30%" },
+        { "pokemonId": 25, "name": "Pikachu", "method": "Interior", "minLevel": 22, "maxLevel": 26, "rate": "25%" },
+        { "pokemonId": 82, "name": "Magneton", "method": "Interior", "minLevel": 31, "maxLevel": 34, "rate": "10%" },
+        { "pokemonId": 125, "name": "Electabuzz", "method": "Interior", "minLevel": 32, "maxLevel": 35, "rate": "5%", "notes": "Exclusivo de Rojo Fuego." },
+        { "pokemonId": 101, "name": "Electrode", "method": "Encuentro fijo", "minLevel": 34, "maxLevel": 34, "rate": "100%", "notes": "Hay 2 disfrazados de objetos en el suelo." },
+        { "pokemonId": 145, "name": "Zapdos", "method": "Encuentro fijo", "minLevel": 50, "maxLevel": 50, "rate": "100%", "notes": "Legendario al final del recorrido; guarda partida antes." }
+      ]
+    },
+    {
+      "id": "islas-espuma",
+      "name": "Islas Espuma",
+      "order": 29,
+      "connectsTo": ["Ruta 20"],
+      "requiredHm": ["MO03 (Surf)", "MO04 (Fuerza)"],
+      "encounters": [
+        { "pokemonId": 54, "name": "Psyduck", "method": "Cueva (B4F)", "minLevel": 26, "maxLevel": 33, "rate": "30%", "notes": "Exclusivo de Rojo Fuego." },
+        { "pokemonId": 86, "name": "Seel", "method": "Cueva (B4F)", "minLevel": 28, "maxLevel": 34, "rate": "30%" },
+        { "pokemonId": 41, "name": "Zubat", "method": "Cueva (B4F)", "minLevel": 22, "maxLevel": 26, "rate": "15%" },
+        { "pokemonId": 87, "name": "Dewgong", "method": "Cueva (B4F)", "minLevel": 32, "maxLevel": 34, "rate": "10%" },
+        { "pokemonId": 42, "name": "Golbat", "method": "Cueva (B4F)", "minLevel": 26, "maxLevel": 30, "rate": "10%" },
+        { "pokemonId": 55, "name": "Golduck", "method": "Cueva (B4F)", "minLevel": 32, "maxLevel": 35, "rate": "5%" },
+        { "pokemonId": 144, "name": "Articuno", "method": "Encuentro fijo", "minLevel": 50, "maxLevel": 50, "rate": "100%", "notes": "Requiere desviar las corrientes empujando rocas con MO04 Fuerza." }
+      ]
+    },
+    {
+      "id": "mansion-pokemon",
+      "name": "Mansión Pokémon",
+      "order": 30,
+      "connectsTo": ["Isla Canela"],
+      "requiredHm": ["MO03 (Surf)"],
+      "encounters": [
+        { "pokemonId": 109, "name": "Koffing", "method": "Interior (1F)", "minLevel": 28, "maxLevel": 30, "rate": "30%" },
+        { "pokemonId": 88, "name": "Grimer", "method": "Interior (1F)", "minLevel": 28, "maxLevel": 30, "rate": "30%" },
+        { "pokemonId": 58, "name": "Growlithe", "method": "Interior (1F)", "minLevel": 30, "maxLevel": 32, "rate": "15%", "notes": "Exclusivo de Rojo Fuego." },
+        { "pokemonId": 19, "name": "Rattata", "method": "Interior (1F)", "minLevel": 26, "maxLevel": 28, "rate": "15%" },
+        { "pokemonId": 20, "name": "Raticate", "method": "Interior (1F)", "minLevel": 32, "maxLevel": 36, "rate": "5%" },
+        { "pokemonId": 77, "name": "Ponyta", "method": "Interior (1F)", "minLevel": 32, "maxLevel": 34, "rate": "5%", "notes": "En el sótano B1F también aparecen Ditto (10%, Lv 30), Weezing y Muk." }
+      ]
+    },
+    {
+      "id": "ruta-19",
+      "name": "Ruta 19",
+      "order": 31,
+      "connectsTo": ["Ciudad Fucsia", "Ruta 20"],
+      "requiredHm": ["MO03 (Surf)"],
+      "encounters": [
+        { "pokemonId": 72, "name": "Tentacool", "method": "Surf", "minLevel": 5, "maxLevel": 40, "rate": "95%" },
+        { "pokemonId": 73, "name": "Tentacruel", "method": "Surf", "minLevel": 35, "maxLevel": 40, "rate": "5%" }
+      ]
+    },
+    {
+      "id": "ruta-20",
+      "name": "Ruta 20",
+      "order": 32,
+      "connectsTo": ["Ruta 19", "Islas Espuma", "Isla Canela"],
+      "requiredHm": ["MO03 (Surf)"],
+      "encounters": [
+        { "pokemonId": 72, "name": "Tentacool", "method": "Surf", "minLevel": 5, "maxLevel": 40, "rate": "95%" },
+        { "pokemonId": 73, "name": "Tentacruel", "method": "Surf", "minLevel": 35, "maxLevel": 40, "rate": "5%" }
+      ]
+    },
+    {
+      "id": "ruta-21",
+      "name": "Ruta 21",
+      "order": 33,
+      "connectsTo": ["Isla Canela", "Pueblo Paleta"],
+      "requiredHm": ["MO03 (Surf)"],
+      "encounters": [
+        { "pokemonId": 114, "name": "Tangela", "method": "Hierba alta", "minLevel": 17, "maxLevel": 28, "rate": "100%", "notes": "La zona de hierba al sur de Pueblo Paleta es exclusiva de Tangela." },
+        { "pokemonId": 72, "name": "Tentacool", "method": "Surf", "minLevel": 5, "maxLevel": 40, "rate": "95%" },
+        { "pokemonId": 73, "name": "Tentacruel", "method": "Surf", "minLevel": 35, "maxLevel": 40, "rate": "5%" }
+      ]
+    },
+    {
+      "id": "ruta-23",
+      "name": "Ruta 23",
+      "order": 34,
+      "connectsTo": ["Ruta 22", "Calle Victoria"],
+      "requiredHm": ["MO03 (Surf)"],
+      "encounters": [
+        { "pokemonId": 22, "name": "Fearow", "method": "Hierba alta", "minLevel": 38, "maxLevel": 42, "rate": "25%" },
+        { "pokemonId": 57, "name": "Primeape", "method": "Hierba alta", "minLevel": 42, "maxLevel": 42, "rate": "20%" },
+        { "pokemonId": 21, "name": "Spearow", "method": "Hierba alta", "minLevel": 26, "maxLevel": 26, "rate": "15%" },
+        { "pokemonId": 23, "name": "Ekans", "method": "Hierba alta", "minLevel": 26, "maxLevel": 26, "rate": "15%" },
+        { "pokemonId": 56, "name": "Mankey", "method": "Hierba alta", "minLevel": 32, "maxLevel": 34, "rate": "15%" },
+        { "pokemonId": 24, "name": "Arbok", "method": "Hierba alta", "minLevel": 41, "maxLevel": 41, "rate": "10%", "notes": "Requiere haber obtenido las 8 Medallas de Kanto para cruzar los controles." }
+      ]
+    },
+    {
+      "id": "calle-victoria",
+      "name": "Calle Victoria",
+      "order": 35,
+      "connectsTo": ["Ruta 23", "Meseta Añil"],
+      "requiredHm": ["MO04 (Fuerza)"],
+      "encounters": [
+        { "pokemonId": 74, "name": "Geodude", "method": "Cueva (1F-2F)", "minLevel": 26, "maxLevel": 26, "rate": "20%" },
+        { "pokemonId": 95, "name": "Onix", "method": "Cueva (1F-2F)", "minLevel": 36, "maxLevel": 45, "rate": "20%" },
+        { "pokemonId": 66, "name": "Machop", "method": "Cueva (1F-2F)", "minLevel": 32, "maxLevel": 32, "rate": "15%" },
+        { "pokemonId": 67, "name": "Machoke", "method": "Cueva (1F-2F)", "minLevel": 40, "maxLevel": 44, "rate": "15%" },
+        { "pokemonId": 41, "name": "Zubat", "method": "Cueva (1F-2F)", "minLevel": 22, "maxLevel": 26, "rate": "10%" },
+        { "pokemonId": 42, "name": "Golbat", "method": "Cueva (1F-2F)", "minLevel": 38, "maxLevel": 41, "rate": "10%" },
+        { "pokemonId": 75, "name": "Graveler", "method": "Cueva (1F-2F)", "minLevel": 36, "maxLevel": 41, "rate": "5%" },
+        { "pokemonId": 105, "name": "Marowak", "method": "Cueva (1F-2F)", "minLevel": 40, "maxLevel": 43, "rate": "5%", "notes": "A diferencia de Rojo/Azul, Moltres NO está aquí en Rojo Fuego; se encuentra en Monte Ascuas (Isla Prima)." }
+      ]
+    },
+    {
+      "id": "cueva-celeste",
+      "name": "Cueva Celeste (Post-game)",
+      "order": 36,
+      "connectsTo": ["Ciudad Celeste", "Ruta 24 (Río)"],
+      "requiredHm": ["MO03 (Surf)"],
+      "encounters": [
+        { "pokemonId": 42, "name": "Golbat", "method": "Cueva (1F)", "minLevel": 46, "maxLevel": 55, "rate": "25%" },
+        { "pokemonId": 64, "name": "Kadabra", "method": "Cueva (1F)", "minLevel": 46, "maxLevel": 55, "rate": "15%" },
+        { "pokemonId": 82, "name": "Magneton", "method": "Cueva (1F)", "minLevel": 49, "maxLevel": 55, "rate": "15%" },
+        { "pokemonId": 47, "name": "Parasect", "method": "Cueva (1F)", "minLevel": 52, "maxLevel": 55, "rate": "10%" },
+        { "pokemonId": 132, "name": "Ditto", "method": "Cueva (1F)", "minLevel": 52, "maxLevel": 55, "rate": "10%" },
+        { "pokemonId": 101, "name": "Electrode", "method": "Cueva (1F)", "minLevel": 55, "maxLevel": 58, "rate": "5%", "notes": "Requiere vencer la Liga, Pokédex Nacional y completar la misión del Rubí/Zafiro. En los pisos interiores también aparecen Pokémon de Johto como Wobbuffet." },
+        { "pokemonId": 150, "name": "Mewtwo", "method": "Encuentro fijo", "minLevel": 70, "maxLevel": 70, "rate": "100%", "notes": "Lleva la Master Ball o suficientes Ultraballs y un Pokémon que induzca parálisis/sueño." }
       ]
     }
   ],
