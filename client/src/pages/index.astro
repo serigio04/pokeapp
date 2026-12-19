@@ -1,0 +1,28 @@
+---
+const apiUrl = import.meta.env.PUBLIC_API_URL;
+let apiStatus = 'Sin conexión con el servidor';
+
+try {
+  const res = await fetch(`${apiUrl}/health`);
+  const data = await res.json();
+  apiStatus = data.message;
+} catch (error) {
+  console.error('Error conectando al backend:', error);
+}
+---
+
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Poké-App</title>
+  </head>
+  <body class="bg-slate-900 text-white min-h-screen flex items-center justify-center p-4">
+    <main class="text-center space-y-4">
+      <h1 class="text-3xl font-bold text-yellow-400">Poké-App en construcción</h1>
+      <p class="px-4 py-2 rounded-lg bg-slate-800 border border-slate-700">
+        Estado del Backend: <span class="font-semibold text-emerald-400">{apiStatus}</span>
+      </p>
+    </main>
+  </body>
+</html>
