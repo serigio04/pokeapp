@@ -2,8 +2,8 @@ import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 
-import typesRoutes from './routes/types.routes.ts';
-import guidesRoutes from './routes/guides.routes.ts';
+import typesRoutes from './routes/types.routes.js';
+import guidesRoutes from './routes/guides.routes.js';
 
 dotenv.config();
 

@@ -3,7 +3,7 @@ import {
   getAllTypes,
   calculateDefenseMatchup,
   type TypeEra,
-} from '../services/types.services.ts';
+} from '../services/types.services.js';
 
 const router = Router();
 
