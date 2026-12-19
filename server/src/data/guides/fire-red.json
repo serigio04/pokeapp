@@ -1,0 +1,140 @@
+{
+  "id": "rojo-fuego",
+  "name": "Pokémon Rojo Fuego",
+  "generation": 3,
+  "era": "gen3",
+  "region": "Kanto",
+  "summary": "Remake de la primera generación con mecánicas de Gen 3, tabla de 17 tipos y post-game en las Islas Sete.",
+  "gyms": [
+    {
+      "order": 1,
+      "city": "Ciudad Plateada",
+      "leader": "Brock",
+      "specialtyType": "rock",
+      "badge": "Medalla Roca",
+      "rewardTm": "MT39 (Tumba Rocas)",
+      "team": [
+        { "pokemonId": 74, "name": "Geodude", "level": 12 },
+        { "pokemonId": 95, "name": "Onix", "level": 14 }
+      ],
+      "recommendedTypes": ["water", "grass", "fighting"],
+      "tips": "Con Bulbasaur o Squirtle es sencillo. Si elegiste a Charmander, súbelo al nivel 13 para aprender Garra Metal o atrapa un Mankey en la Ruta 22."
+    },
+    {
+      "order": 2,
+      "city": "Ciudad Celeste",
+      "leader": "Misty",
+      "specialtyType": "water",
+      "badge": "Medalla Cascada",
+      "rewardTm": "MT03 (Hidropulso)",
+      "team": [
+        { "pokemonId": 120, "name": "Staryu", "level": 18 },
+        { "pokemonId": 121, "name": "Starmie", "level": 21 }
+      ],
+      "recommendedTypes": ["grass", "electric"],
+      "tips": "Atrapa un Pikachu en el Bosque Verde o un Oddish en las Rutas 24/25 antes de entrar. Cuidado con la velocidad y recuperación de Starmie."
+    },
+    {
+      "order": 3,
+      "city": "Ciudad Carmín",
+      "leader": "Lt. Surge",
+      "specialtyType": "electric",
+      "badge": "Medalla Trueno",
+      "rewardTm": "MT34 (Onda Voltio)",
+      "team": [
+        { "pokemonId": 100, "name": "Voltorb", "level": 21 },
+        { "pokemonId": 25, "name": "Pikachu", "level": 18 },
+        { "pokemonId": 26, "name": "Raichu", "level": 24 }
+      ],
+      "recommendedTypes": ["ground"],
+      "tips": "Antes de retarlo, entra a la Cueva Diglett (al este de Ciudad Carmín) y captura un Diglett o Dugtrio; son inmunes a todos sus ataques Eléctricos."
+    }
+  ],
+  "routes": [
+    {
+      "id": "bosque-verde",
+      "name": "Bosque Verde",
+      "order": 3,
+      "connectsTo": ["Ruta 2 (Sur)", "Ruta 2 (Norte)"],
+      "requiredHm": [],
+      "encounters": [
+        { "pokemonId": 10, "name": "Caterpie", "method": "Hierba alta", "minLevel": 3, "maxLevel": 5, "rate": "40%" },
+        { "pokemonId": 13, "name": "Weedle", "method": "Hierba alta", "minLevel": 3, "maxLevel": 5, "rate": "40%" },
+        { "pokemonId": 25, "name": "Pikachu", "method": "Hierba alta", "minLevel": 3, "maxLevel": 5, "rate": "5%", "notes": "Excelente opción temprana contra Misty." }
+      ]
+    },
+    {
+      "id": "ruta-22",
+      "name": "Ruta 22",
+      "order": 2,
+      "connectsTo": ["Ciudad Verde", "Recepción Liga Pokémon"],
+      "requiredHm": [],
+      "encounters": [
+        { "pokemonId": 19, "name": "Rattata", "method": "Hierba alta", "minLevel": 2, "maxLevel": 5, "rate": "45%" },
+        { "pokemonId": 56, "name": "Mankey", "method": "Hierba alta", "minLevel": 2, "maxLevel": 5, "rate": "45%", "notes": "Aprende Patada Baja al nivel 6; ideal contra Brock." },
+        { "pokemonId": 21, "name": "Spearow", "method": "Hierba alta", "minLevel": 3, "maxLevel": 5, "rate": "10%" }
+      ]
+    },
+    {
+      "id": "cueva-diglett",
+      "name": "Cueva Diglett",
+      "order": 10,
+      "connectsTo": ["Ciudad Carmín", "Ruta 2 (Este)"],
+      "requiredHm": [],
+      "encounters": [
+        { "pokemonId": 50, "name": "Diglett", "method": "Cueva", "minLevel": 15, "maxLevel": 22, "rate": "95%" },
+        { "pokemonId": 51, "name": "Dugtrio", "method": "Cueva", "minLevel": 29, "maxLevel": 31, "rate": "5%", "notes": "Nivel muy alto para esta etapa; resuelve el 3er gimnasio solo." }
+      ]
+    }
+  ],
+  "exclusives": {
+    "available": [
+      { "pokemonId": 23, "name": "Ekans", "locations": ["Ruta 4", "Ruta 8", "Ruta 9", "Ruta 10", "Ruta 11"] },
+      { "pokemonId": 43, "name": "Oddish", "locations": ["Ruta 5", "Ruta 6", "Ruta 7", "Ruta 24", "Ruta 25"] },
+      { "pokemonId": 54, "name": "Psyduck", "locations": ["Surf en la mayoría de rutas de agua"] },
+      { "pokemonId": 58, "name": "Growlithe", "locations": ["Ruta 7", "Ruta 8", "Mansión Pokémon"] },
+      { "pokemonId": 90, "name": "Shellder", "locations": ["Supercaña en Ciudad Carmín y Ruta 21"] },
+      { "pokemonId": 123, "name": "Scyther", "locations": ["Zona Safari", "Casino de Ciudad Azulona (5500 fichas)"] },
+      { "pokemonId": 125, "name": "Electabuzz", "locations": ["Central Energía"] }
+    ],
+    "unavailable": [
+      { "pokemonId": 27, "name": "Sandshrew", "counterpartGame": "Pokémon Verde Hoja" },
+      { "pokemonId": 37, "name": "Vulpix", "counterpartGame": "Pokémon Verde Hoja" },
+      { "pokemonId": 69, "name": "Bellsprout", "counterpartGame": "Pokémon Verde Hoja" },
+      { "pokemonId": 79, "name": "Slowpoke", "counterpartGame": "Pokémon Verde Hoja" },
+      { "pokemonId": 120, "name": "Staryu", "counterpartGame": "Pokémon Verde Hoja" },
+      { "pokemonId": 126, "name": "Magmar", "counterpartGame": "Pokémon Verde Hoja" },
+      { "pokemonId": 127, "name": "Pinsir", "counterpartGame": "Pokémon Verde Hoja" }
+    ]
+  },
+  "tips": [
+    {
+      "id": "mo01-corte",
+      "category": "mo-mt",
+      "title": "Cómo conseguir la MO01 (Corte)",
+      "location": "S.S. Anne (Ciudad Carmín)",
+      "content": "Sube al S.S. Anne con el Ticket Barco que te da Bill en la Ruta 25. Derrota a tu rival y entra al camarote del Capitán para recibir la MO01."
+    },
+    {
+      "id": "buscar-objetos-repartir-exp",
+      "category": "objetos",
+      "title": "Conseguir Repartir Exp. rápido",
+      "location": "Ruta 15 (Edificio de paso)",
+      "content": "Asegúrate de registrar al menos 50 especies diferentes en tu Pokédex y habla con el ayudante del Prof. Oak en el segundo piso de la caseta de la Ruta 15."
+    },
+    {
+      "id": "capturar-zapdos",
+      "category": "legendarios",
+      "title": "Ubicación de Zapdos",
+      "location": "Central Energía (Ruta 10)",
+      "content": "Requiere la MO03 (Surf). Baja desde el Centro Pokémon de la Ruta 10 hacia el río y surfea hasta la Central Energía. Zapdos está al final en nivel 50."
+    },
+    {
+      "id": "desbloquear-mewtwo",
+      "category": "legendarios",
+      "title": "Cómo acceder a la Cueva Celeste (Mewtwo)",
+      "location": "Ciudad Celeste (Post-game)",
+      "content": "Debes ganar la Liga Pokémon, conseguir la Pokédex Nacional (60 especies registradas) y completar la misión del Rubí y el Zafiro en las Islas Sete."
+    }
+  ]
+}
