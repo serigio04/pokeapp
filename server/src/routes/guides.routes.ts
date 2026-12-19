@@ -7,7 +7,8 @@ import {
   findPokemonLocations,
   getExclusivesByGame,
   getTipsByGame,
-} from '../services/guides.services.ts';
+  getLeagueByGame,
+} from '../services/guides.services.js';
 
 const router = Router();
 
