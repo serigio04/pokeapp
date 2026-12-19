@@ -1,0 +1,28 @@
+{
+  "name": "pokeapp",
+  "version": "1.0.0",
+  "description": "Pokeapp tiene como objetivo ayudar a todos aquellos entrenadores pokemon que esten adentrados en la aventura y deesen conocer mas del mundo pokemon, algunas de las principales soluciones que otorgara **POKEAPP** son: \r - Consulta a la pokedex\r - Visualizar cadena evolutiva de pokemones\r - Consultas a la tabla de tipos \r     - Ventajas\r     - Desventajas\r     - Inmunidad\r - Datos sobre videojuegos especificos\r     - Orden de gimnasios\r     - Probabilidad de conseguir pokemones segun area de aparcion\r     - Easter eggs\r - Y mas\r ## Autor\r **Sergio Gomar** - [serigio04](https://github.com/serigio04)",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "concurrently -n SERVER,CLIENT -c blue,magenta \"npm run dev --prefix server\" \"npm run dev --prefix client\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/serigio04/pokeapp.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/serigio04/pokeapp/issues"
+  },
+  "homepage": "https://github.com/serigio04/pokeapp#readme",
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
