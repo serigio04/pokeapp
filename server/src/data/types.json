@@ -1,0 +1,200 @@
+[
+  {
+    "id": "normal",
+    "name": "Normal",
+    "color": "#A8A77A",
+    "introducedIn": 1,
+    "attack": {
+      "double": [],
+      "half": ["rock", "steel"],
+      "zero": ["ghost"]
+    }
+  },
+  {
+    "id": "fire",
+    "name": "Fuego",
+    "color": "#EE8130",
+    "introducedIn": 1,
+    "attack": {
+      "double": ["grass", "ice", "bug", "steel"],
+      "half": ["fire", "water", "rock", "dragon"],
+      "zero": []
+    }
+  },
+  {
+    "id": "water",
+    "name": "Agua",
+    "color": "#6390F0",
+    "introducedIn": 1,
+    "attack": {
+      "double": ["fire", "ground", "rock"],
+      "half": ["water", "grass", "dragon"],
+      "zero": []
+    }
+  },
+  {
+    "id": "grass",
+    "name": "Planta",
+    "color": "#7AC74C",
+    "introducedIn": 1,
+    "attack": {
+      "double": ["water", "ground", "rock"],
+      "half": ["fire", "grass", "poison", "flying", "bug", "dragon", "steel"],
+      "zero": []
+    }
+  },
+  {
+    "id": "electric",
+    "name": "Eléctrico",
+    "color": "#F7D02C",
+    "introducedIn": 1,
+    "attack": {
+      "double": ["water", "flying"],
+      "half": ["grass", "electric", "dragon"],
+      "zero": ["ground"]
+    }
+  },
+  {
+    "id": "ice",
+    "name": "Hielo",
+    "color": "#96D9D6",
+    "introducedIn": 1,
+    "attack": {
+      "double": ["grass", "ground", "flying", "dragon"],
+      "half": ["fire", "water", "ice", "steel"],
+      "zero": []
+    }
+  },
+  {
+    "id": "fighting",
+    "name": "Lucha",
+    "color": "#C22E28",
+    "introducedIn": 1,
+    "attack": {
+      "double": ["normal", "ice", "rock", "dark", "steel"],
+      "half": ["poison", "flying", "psychic", "bug", "fairy"],
+      "zero": ["ghost"]
+    }
+  },
+  {
+    "id": "poison",
+    "name": "Veneno",
+    "color": "#A33EA1",
+    "introducedIn": 1,
+    "attack": {
+      "double": ["grass", "fairy"],
+      "half": ["poison", "ground", "rock", "ghost"],
+      "zero": ["steel"]
+    }
+  },
+  {
+    "id": "ground",
+    "name": "Tierra",
+    "color": "#E2BF65",
+    "introducedIn": 1,
+    "attack": {
+      "double": ["fire", "electric", "poison", "rock", "steel"],
+      "half": ["grass", "bug"],
+      "zero": ["flying"]
+    }
+  },
+  {
+    "id": "flying",
+    "name": "Volador",
+    "color": "#A98FF3",
+    "introducedIn": 1,
+    "attack": {
+      "double": ["grass", "fighting", "bug"],
+      "half": ["electric", "rock", "steel"],
+      "zero": []
+    }
+  },
+  {
+    "id": "psychic",
+    "name": "Psíquico",
+    "color": "#F95587",
+    "introducedIn": 1,
+    "attack": {
+      "double": ["fighting", "poison"],
+      "half": ["psychic", "steel"],
+      "zero": ["dark"]
+    }
+  },
+  {
+    "id": "bug",
+    "name": "Bicho",
+    "color": "#A6B91A",
+    "introducedIn": 1,
+    "attack": {
+      "double": ["grass", "psychic", "dark"],
+      "half": ["fire", "fighting", "poison", "flying", "ghost", "steel", "fairy"],
+      "zero": []
+    }
+  },
+  {
+    "id": "rock",
+    "name": "Roca",
+    "color": "#B6A136",
+    "introducedIn": 1,
+    "attack": {
+      "double": ["fire", "ice", "flying", "bug"],
+      "half": ["fighting", "ground", "steel"],
+      "zero": []
+    }
+  },
+  {
+    "id": "ghost",
+    "name": "Fantasma",
+    "color": "#735797",
+    "introducedIn": 1,
+    "attack": {
+      "double": ["psychic", "ghost"],
+      "half": ["dark"],
+      "zero": ["normal"]
+    }
+  },
+  {
+    "id": "dragon",
+    "name": "Dragón",
+    "color": "#6F35FC",
+    "introducedIn": 1,
+    "attack": {
+      "double": ["dragon"],
+      "half": ["steel"],
+      "zero": ["fairy"]
+    }
+  },
+  {
+    "id": "dark",
+    "name": "Siniestro",
+    "color": "#705746",
+    "introducedIn": 2,
+    "attack": {
+      "double": ["psychic", "ghost"],
+      "half": ["fighting", "dark", "fairy"],
+      "zero": []
+    }
+  },
+  {
+    "id": "steel",
+    "name": "Acero",
+    "color": "#B7B7CE",
+    "introducedIn": 2,
+    "attack": {
+      "double": ["ice", "rock", "fairy"],
+      "half": ["fire", "water", "electric", "steel"],
+      "zero": []
+    }
+  },
+  {
+    "id": "fairy",
+    "name": "Hada",
+    "color": "#D685AD",
+    "introducedIn": 6,
+    "attack": {
+      "double": ["fighting", "dragon", "dark"],
+      "half": ["fire", "poison", "steel"],
+      "zero": []
+    }
+  }
+]
