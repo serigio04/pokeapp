@@ -1,0 +1,40 @@
+{
+  "name": "pokeapp-server",
+  "version": "1.0.0",
+  "description": "pokemon app",
+  "keywords": [
+    "pokemon"
+  ],
+  "homepage": "https://github.com/serigio04/pokeapp#readme",
+  "bugs": {
+    "url": "https://github.com/serigio04/pokeapp/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/serigio04/pokeapp.git"
+  },
+  "license": "ISC",
+  "author": "Sergio Gomar",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "test",
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "pokedex-promise-v2": "^4.2.3"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+  
+}
