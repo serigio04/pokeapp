@@ -706,6 +706,22 @@
       ]
     },
     {
+      "id": "monte-ascuas",
+      "name": "Monte Ascuas (Isla Prima)",
+      "order": 37,
+      "connectsTo": ["Isla Prima", "Camino Candente"],
+      "requiredHm": ["MO03 (Surf)", "MO04 (Fuerza)"],
+      "encounters": [
+        { "pokemonId": 77, "name": "Ponyta", "method": "Hierba alta", "minLevel": 31, "maxLevel": 37, "rate": "30%" },
+        { "pokemonId": 21, "name": "Spearow", "method": "Hierba alta", "minLevel": 30, "maxLevel": 34, "rate": "25%" },
+        { "pokemonId": 22, "name": "Fearow", "method": "Hierba alta", "minLevel": 38, "maxLevel": 40, "rate": "20%" },
+        { "pokemonId": 78, "name": "Rapidash", "method": "Hierba alta", "minLevel": 37, "maxLevel": 40, "rate": "15%" },
+        { "pokemonId": 66, "name": "Machop", "method": "Cueva", "minLevel": 30, "maxLevel": 34, "rate": "25%" },
+        { "pokemonId": 67, "name": "Machoke", "method": "Cueva", "minLevel": 36, "maxLevel": 42, "rate": "15%" },
+        { "pokemonId": 146, "name": "Moltres", "method": "Encuentro fijo (Cima)", "minLevel": 50, "maxLevel": 50, "rate": "100%", "notes": "Accesible tras vencer a Blaine y viajar con Bill a las Islas Sete. Guarda partida antes." }
+      ]
+    },
+    {
       "id": "cueva-celeste",
       "name": "Cueva Celeste (Post-game)",
       "order": 36,
@@ -746,30 +762,170 @@
     {
       "id": "mo01-corte",
       "category": "mo-mt",
-      "title": "Cómo conseguir la MO01 (Corte)",
+      "title": "MO01 (Corte)",
       "location": "S.S. Anne (Ciudad Carmín)",
       "content": "Sube al S.S. Anne con el Ticket Barco que te da Bill en la Ruta 25. Derrota a tu rival y entra al camarote del Capitán para recibir la MO01."
+    },
+    {
+      "id": "mo02-vuelo",
+      "category": "mo-mt",
+      "title": "MO02 (Vuelo)",
+      "location": "Ruta 16 (Casa oculta)",
+      "content": "Al oeste de Ciudad Azulona, corta el arbusto al norte del Snorlax dormido usando MO01 Corte y cruza la caseta para llegar a la casa de la chica que te regala MO02."
+    },
+    {
+      "id": "mo03-surf",
+      "category": "mo-mt",
+      "title": "MO03 (Surf)",
+      "location": "Zona Safari (Ciudad Fucsia)",
+      "content": "Llega hasta la Casa Secreta ubicada en el extremo del Área Oeste de la Zona Safari antes de quedarte sin pasos para recibir la MO03."
+    },
+    {
+      "id": "mo04-fuerza",
+      "category": "mo-mt",
+      "title": "MO04 (Fuerza)",
+      "location": "Ciudad Fucsia (Casa del Guarda)",
+      "content": "Recoge los Dientes de Oro cerca de la Casa Secreta en el Área Oeste de la Zona Safari y entrégaselos al Guarda en su casa de Ciudad Fucsia."
+    },
+    {
+      "id": "mo05-destello",
+      "category": "mo-mt",
+      "title": "MO05 (Destello)",
+      "location": "Ruta 2 (Caseta Este)",
+      "content": "Cruza la Cueva Diglett desde Ciudad Carmín hacia la Ruta 2 y habla con el ayudante del Prof. Oak teniendo al menos 10 especies registradas en la Pokédex."
+    },
+    {
+      "id": "mo06-golpe-roca",
+      "category": "mo-mt",
+      "title": "MO06 (Golpe Roca)",
+      "location": "Balneario Ascuas (Isla Prima)",
+      "content": "En el camino hacia Monte Ascuas, entra a la cueva de las aguas termales y habla con el señor que descansa en el agua."
+    },
+    {
+      "id": "mo07-cascada",
+      "category": "mo-mt",
+      "title": "MO07 (Cascada)",
+      "location": "Cueva Glacial (Isla Quarta - Post-game)",
+      "content": "Disponible tras obtener la Pokédex Nacional y el Tri-Ticket. Encuéntrala en la primera planta de la Cueva Glacial tras superar el puzle de hielo."
+    },
+    {
+      "id": "entrada-azafran-te",
+      "category": "progreso",
+      "title": "Cómo abrir los accesos a Ciudad Azafrán",
+      "location": "Mansión Azulona (Ciudad Azulona)",
+      "content": "A diferencia de Rojo/Azul (donde servía el agua de la máquina), en Rojo Fuego debes hablar con la anciana de la planta baja de la Mansión Azulona para que te dé el Té y entregárselo a cualquier guardia."
+    },
+    {
+      "id": "llave-secreta-blaine",
+      "category": "progreso",
+      "title": "Cómo abrir el Gimnasio de Isla Canela",
+      "location": "Mansión Pokémon (Isla Canela)",
+      "content": "La puerta del gimnasio está cerrada. Explora la Mansión Pokémon, activa las estatuas de Mewtwo para abrir las compuertas y recoge la Llave Secreta en el sótano B1F."
+    },
+    {
+      "id": "bicicleta-gratis",
+      "category": "objetos",
+      "title": "Conseguir la Bicicleta gratis",
+      "location": "Ciudad Carmín -> Ciudad Celeste",
+      "content": "Escucha la historia del Presidente del Club de Fans de Pokémon en Ciudad Carmín para recibir el Bono Bici y canjéalo en la Tienda de Bicis de Ciudad Celeste."
+    },
+    {
+      "id": "buscapelea-entrenamiento",
+      "category": "objetos",
+      "title": "Buscapelea (VS Seeker) para subir de nivel rápido",
+      "location": "Centro Pokémon de Ciudad Carmín",
+      "content": "Habla con la chica junto al mostrador. Te permite volver a combatir contra entrenadores en exteriores cada 100 pasos; muy útil en el Camino Candente (Isla Prima) antes de la Liga."
+    },
+    {
+      "id": "moneda-amuleto",
+      "category": "objetos",
+      "title": "Conseguir Moneda Amuleto (doble dinero)",
+      "location": "Ruta 16 (Caseta, 2do piso)",
+      "content": "Habla con el ayudante del Prof. Oak en el segundo piso de la caseta de la Ruta 16 teniendo al menos 40 especies registradas en la Pokédex."
     },
     {
       "id": "buscar-objetos-repartir-exp",
       "category": "objetos",
       "title": "Conseguir Repartir Exp. rápido",
-      "location": "Ruta 15 (Edificio de paso)",
-      "content": "Asegúrate de registrar al menos 50 especies diferentes en tu Pokédex y habla con el ayudante del Prof. Oak en el segundo piso de la caseta de la Ruta 15."
+      "location": "Ruta 15 (Caseta, 2do piso)",
+      "content": "Registra al menos 50 especies diferentes en tu Pokédex y habla con el ayudante del Prof. Oak en el segundo piso de la caseta de la Ruta 15."
+    },
+    {
+      "id": "canas-de-pescar",
+      "category": "objetos",
+      "title": "Ubicación de las 3 Cañas de Pescar",
+      "location": "Ciudad Carmín, Ciudad Fucsia y Ruta 12",
+      "content": "Caña Vieja: casa junto al Centro Pokémon de Ciudad Carmín. Caña Buena: casa al sur de Ciudad Fucsia. Supercaña: casa del pescador en la Ruta 12 (al sur del Snorlax)."
+    },
+    {
+      "id": "master-ball",
+      "category": "objetos",
+      "title": "Obtener la Master Ball",
+      "location": "Silph S.A. (Ciudad Azafrán)",
+      "content": "Derrota a Giovanni en el piso 11F del edificio Silph S.A. y habla con el Presidente de la compañía. Guárdala preferiblemente para el perro legendario errante o Mewtwo."
+    },
+    {
+      "id": "eevee-gratis",
+      "category": "pokemon-especiales",
+      "title": "Conseguir a Eevee gratis",
+      "location": "Mansión Azulona (Ciudad Azulona)",
+      "content": "Entra por la puerta trasera de la Mansión Azulona, sube hasta la azotea y entra en la caseta para recoger la Poké Ball con Eevee (nivel 25). Puedes comprar las Piedras Evolutivas en el Centro Comercial."
+    },
+    {
+      "id": "lapras-gratis",
+      "category": "pokemon-especiales",
+      "title": "Conseguir a Lapras gratis",
+      "location": "Silph S.A. (Ciudad Azafrán, 7F)",
+      "content": "Tras derrotar a tu rival en el piso 7F de Silph S.A., habla con el empleado que está en la misma sala para recibir un Lapras nivel 25, ideal para Surf y Rayo Hielo contra Lance."
+    },
+    {
+      "id": "dojo-karate-hitmon",
+      "category": "pokemon-especiales",
+      "title": "Elegir entre Hitmonlee y Hitmonchan",
+      "location": "Dojo Karate (Ciudad Azafrán)",
+      "content": "Está justo a la izquierda del Gimnasio de Sabrina. Vence al Maestro Karateka y elige una de las dos Poké Balls del fondo (nivel 25)."
+    },
+    {
+      "id": "revivir-fosiles",
+      "category": "pokemon-especiales",
+      "title": "Conseguir a Omanyte, Kabuto y Aerodactyl",
+      "location": "Monte Moon, Ciudad Plateada -> Isla Canela",
+      "content": "En Monte Moon eliges entre Fósil Hélix (Omanyte) o Fósil Domo (Kabuto). Con MO01 Corte entra por detrás del Museo de Ciudad Plateada para obtener el Ámbar Viejo (Aerodactyl). Revívelos en el Laboratorio de Isla Canela."
+    },
+    {
+      "id": "capturar-articuno",
+      "category": "legendarios",
+      "title": "Ubicación de Articuno",
+      "location": "Islas Espuma (Ruta 20)",
+      "content": "Requiere MO03 Surf y MO04 Fuerza. Empuja las rocas por los agujeros hasta frenar la corriente subterránea en el sótano B4F. Articuno espera en nivel 50."
     },
     {
       "id": "capturar-zapdos",
       "category": "legendarios",
       "title": "Ubicación de Zapdos",
       "location": "Central Energía (Ruta 10)",
-      "content": "Requiere la MO03 (Surf). Baja desde el Centro Pokémon de la Ruta 10 hacia el río y surfea hasta la Central Energía. Zapdos está al final en nivel 50."
+      "content": "Requiere MO03 Surf. Baja desde el Centro Pokémon de la Ruta 10 hacia el río y surfea hasta la Central Energía. Zapdos está al final en nivel 50."
+    },
+    {
+      "id": "capturar-moltres",
+      "category": "legendarios",
+      "title": "Ubicación de Moltres",
+      "location": "Monte Ascuas (Isla Prima, Islas Sete)",
+      "content": "A diferencia de Rojo/Azul, en Rojo Fuego Moltres está en la cima del Monte Ascuas (nivel 50). Tras vencer a Blaine, acepta el viaje de Bill a las Islas Sete y lleva Surf y Fuerza."
     },
     {
       "id": "desbloquear-mewtwo",
       "category": "legendarios",
       "title": "Cómo acceder a la Cueva Celeste (Mewtwo)",
       "location": "Ciudad Celeste (Post-game)",
-      "content": "Debes ganar la Liga Pokémon, conseguir la Pokédex Nacional (60 especies registradas) y completar la misión del Rubí y el Zafiro en las Islas Sete."
+      "content": "Vence la Liga Pokémon, registra 60 especies para recibir la Pokédex Nacional del Prof. Oak y completa la misión del Rubí y el Zafiro en las Islas Sete. Mewtwo espera al fondo en nivel 70."
+    },
+    {
+      "id": "perro-legendario-errante",
+      "category": "legendarios",
+      "title": "Perro legendario errante de Johto (Post-game)",
+      "location": "Rutas de hierba de Kanto (Aleatorio)",
+      "content": "Tras obtener la Pokédex Nacional, uno de los tres perros aparecerá al azar según tu inicial: Bulbasaur libera a Entei, Charmander a Suicune y Squirtle a Raikou (nivel 50). Ojo con Rugido en Raikou y Entei: si lo usan, desaparecen permanentemente."
     }
   ]
 }
