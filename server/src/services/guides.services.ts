@@ -71,6 +71,25 @@ export interface ChampionGuide {
   tips: string;
 }
 
+export interface PokemonGameAvailability {
+  gameId: string;
+  gameName: string;
+  era: 'gen1' | 'gen3';
+  isExclusive: boolean;
+  exclusiveLocations: string[];
+  exclusiveWarning: string | null;
+  locations: {
+    routeId: string;
+    routeName: string;
+    requiredHm: string[];
+    method: string;
+    minLevel: number;
+    maxLevel: number;
+    rate: string;
+    notes?: string;
+  }[];
+}
+
 // Carga dinámica de todos los JSON dentro de src/data/guides/
 const GUIDES_DIR = new URL('../data/guides/', import.meta.url);
 const GUIDES_MAP = new Map<string, GameGuide>();
@@ -202,4 +221,49 @@ export function getLeagueByGame(gameId: string, starter?: string) {
       }),
     },
   };
+}
+
+export function getPokemonLocationsById(
+  pokemonId: number,
+  gameId?: string
+): PokemonGameAvailability[] {
+  const targetGuides = gameId
+    ? [getGuideOrThrow(gameId)]
+    : [...GUIDES_MAP.values()];
+
+  return targetGuides.map((guide) => {
+    const locations = guide.routes.flatMap((route) =>
+      route.encounters
+        .filter((enc) => enc.pokemonId === pokemonId)
+        .map((enc) => ({
+          routeId: route.id,
+          routeName: route.name,
+          requiredHm: route.requiredHm,
+          method: enc.method,
+          minLevel: enc.minLevel,
+          maxLevel: enc.maxLevel,
+          rate: enc.rate,
+          ...(enc.notes && { notes: enc.notes }),
+        }))
+    );
+
+    const availableExclusive = guide.exclusives.available.find(
+      (item) => item.pokemonId === pokemonId
+    );
+    const unavailableExclusive = guide.exclusives.unavailable.find(
+      (item) => item.pokemonId === pokemonId
+    );
+
+    return {
+      gameId: guide.id,
+      gameName: guide.name,
+      era: guide.era,
+      isExclusive: Boolean(availableExclusive),
+      exclusiveLocations: availableExclusive?.locations ?? [],
+      exclusiveWarning: unavailableExclusive
+        ? `${unavailableExclusive.name} no aparece en estado salvaje en ${guide.name}; es exclusivo de ${unavailableExclusive.counterpartGame}.`
+        : null,
+      locations,
+    };
+  });
 }

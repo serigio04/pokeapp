@@ -52,11 +52,15 @@ router.get('/:idOrName/evolution', async (req, res) => {
   }
 });
 
-// GET /api/pokedex/:idOrName?era=gen3 -> Ficha técnica completa + sprites + matchup + evoluciones
+// GET /api/pokedex/:idOrName?era=gen3&game=rojo-fuego -> Ficha técnica completa + sprites + matchup + evoluciones + ubicación en el juego (si se indica)
 router.get('/:idOrName', async (req, res) => {
   try {
     const era = parseEra(req.query.era);
-    const result = await getPokemonDetail(req.params.idOrName, era);
+    const game = typeof req.query.game === 'string' && req.query.game.trim()
+      ? req.query.game.trim()
+      : undefined;
+
+    const result = await getPokemonDetail(req.params.idOrName, era, game);
     res.json(result);
   } catch (error) {
     handleError(res, error);

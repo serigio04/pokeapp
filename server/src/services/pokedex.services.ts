@@ -5,6 +5,11 @@ import {
   type TypeSummary,
 } from './types.services.js';
 
+import {
+  getPokemonLocationsById,
+  type PokemonGameAvailability,
+} from './guides.services.js';
+
 const POKEAPI_BASE_URL = process.env.POKEAPI_BASE_URL;
 
 const MAX_KANTO_ID = 151;
@@ -462,7 +467,11 @@ export async function getPokemonEvolution(idOrName: string) {
   };
 }
 
-export async function getPokemonDetail(idOrName: string, era: TypeEra = 'gen3') {
+export async function getPokemonDetail(
+  idOrName: string, 
+  era: TypeEra = 'gen3',
+  gameId?: string
+) {
   const pokemon = await getRawPokemonByIdOrName(idOrName);
   const species = await fetchPokeApi<RawSpecies>(pokemon.species.url);
   const chain = await fetchPokeApi<RawEvolutionChain>(species.evolution_chain.url);
@@ -486,6 +495,13 @@ export async function getPokemonDetail(idOrName: string, era: TypeEra = 'gen3') 
   const statsTotal = stats.reduce((sum, s) => sum + s.value, 0);
 
   const frlgSprites = pokemon.sprites.versions?.['generation-iii']?.['firered-leafgreen'];
+
+  let gameLocation: PokemonGameAvailability[] = [];
+  try {
+    gameLocation = getPokemonLocationsById(pokemon.id, gameId);
+  } catch {
+    gameLocation = [];
+  }
 
   return {
     id: pokemon.id,
@@ -524,6 +540,7 @@ export async function getPokemonDetail(idOrName: string, era: TypeEra = 'gen3') 
       recommendations: matchup.recommendations,
     },
     evolutionChain: buildKantoEvolutionNodes(chain.chain, true),
+    gameLocation,
   };
 }
 
