@@ -1,28 +1,114 @@
 ---
-const apiUrl = import.meta.env.PUBLIC_API_URL;
-let apiStatus = 'Sin conexión con el servidor';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { api } from '../services/api';
+
+let backendOnline = false;
+let guidesCount = 0;
 
 try {
-  const res = await fetch(`${apiUrl}/health`);
-  const data = await res.json();
-  apiStatus = data.message;
-} catch (error) {
-  console.error('Error conectando al backend:', error);
+  const [health, guidesRes] = await Promise.all([api.health(), api.getGuides()]);
+  backendOnline = health.status === 'ok';
+  guidesCount = guidesRes.guides.length;
+} catch {
+  backendOnline = false;
 }
+
+const modules = [
+  {
+    title: 'Pokédex de Kanto',
+    badge: '#001 – #151',
+    description:
+      'Consulta estadísticas base, sprites de Rojo Fuego, líneas evolutivas, debilidades y en qué rutas atrapar cada Pokémon.',
+    href: '/pokedex',
+    accent: 'hover:border-red-500/60',
+    cta: 'Explorar Pokédex',
+  },
+  {
+    title: 'Guía Pokémon Rojo Fuego',
+    badge: `${guidesCount || 1} guía disponible`,
+    description:
+      'Orden de los 8 gimnasios, Alto Mando y Campeón según tu inicial, 37 rutas de Kanto, exclusivos y tips de MO/legendarios.',
+    href: '/guias/rojo-fuego',
+    accent: 'hover:border-amber-500/60',
+    cta: 'Abrir Guía',
+  },
+  {
+    title: 'Tabla de Tipos',
+    badge: 'Gen 1 y Gen 3',
+    description:
+      'Calcula debilidades x4/x2, resistencias e inmunidades para 1 o 2 tipos, con recomendaciones de contraataque en combate.',
+    href: '/tipos',
+    accent: 'hover:border-sky-500/60',
+    cta: 'Calcular Efectividad',
+  },
+];
 ---
 
-<html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Poké-App</title>
-  </head>
-  <body class="bg-slate-900 text-white min-h-screen flex items-center justify-center p-4">
-    <main class="text-center space-y-4">
-      <h1 class="text-3xl font-bold text-yellow-400">Poké-App en construcción</h1>
-      <p class="px-4 py-2 rounded-lg bg-slate-800 border border-slate-700">
-        Estado del Backend: <span class="font-semibold text-emerald-400">{apiStatus}</span>
-      </p>
-    </main>
-  </body>
-</html>
+<BaseLayout title="Inicio">
+  <!-- Hero -->
+  <section class="text-center max-w-2xl mx-auto pt-4 pb-10 space-y-6">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-slate-900 border border-slate-800 text-slate-300">
+      <span
+        class:list={[
+          'w-2 h-2 rounded-full',
+          backendOnline ? 'bg-emerald-400' : 'bg-rose-500',
+        ]}
+      ></span>
+      {backendOnline ? 'API conectada · Kanto (Gen 1 & Rojo Fuego)' : 'Backend desconectado'}
+    </div>
+
+    <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
+      Tu compañero rápido para <span class="text-red-400">Pokémon Kanto</span>
+    </h1>
+
+    <p class="text-slate-400 text-base sm:text-lg">
+      Consulta la Pokédex de los 151 originales, revisa qué llevar a cada gimnasio de Rojo Fuego y calcula fortalezas de tipos al instante desde móvil o PC.
+    </p>
+
+    <!-- Buscador rápido -->
+    <form action="/pokedex" method="get" class="flex flex-col sm:flex-row gap-2 max-w-md mx-auto pt-2">
+      <input
+        type="search"
+        name="search"
+        placeholder="Buscar Pokémon (ej. Pikachu, 25, Gengar)..."
+        class="flex-1 px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-red-500"
+      />
+      <button
+        type="submit"
+        class="px-5 py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-semibold text-sm transition-colors cursor-pointer"
+      >
+        Buscar
+      </button>
+    </form>
+  </section>
+
+  <!-- Tarjetas de módulos -->
+  <section class="grid grid-cols-1 md:grid-cols-3 gap-5">
+    {modules.map((mod) => (
+      <a
+        href={mod.href}
+        class:list={[
+          'group flex flex-col justify-between p-6 rounded-2xl bg-slate-900/80 border border-slate-800 transition-all',
+          mod.accent,
+        ]}
+      >
+        <div class="space-y-3">
+          <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">
+            {mod.badge}
+          </span>
+          <h2 class="text-xl font-bold text-white group-hover:text-red-400 transition-colors">
+            {mod.title}
+          </h2>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            {mod.description}
+          </p>
+        </div>
+
+        <span class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-red-400 group-hover:translate-x-1 transition-transform">
+          {mod.cta}
+          <span aria-hidden="true">→</span>
+        </span>
+      </a>
+    ))}
+  </section>
+</BaseLayout>
