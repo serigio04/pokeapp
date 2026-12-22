@@ -1,0 +1,203 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { api, type PokemonSummary, type TypeSummary } from '../../services/api';
+
+let pokemonList: PokemonSummary[] = [];
+let typesList: TypeSummary[] = [];
+let loadError = '';
+
+try {
+  const [pokedexRes, typesRes] = await Promise.all([
+    api.getKantoList({ era: 'gen3' }),
+    api.getTypes('gen3'),
+  ]);
+  pokemonList = pokedexRes.pokemon;
+  typesList = typesRes.types;
+} catch (err) {
+  loadError =
+    err instanceof Error ? err.message : 'No se pudo cargar la Pokédex de Kanto.';
+}
+---
+
+<BaseLayout
+  title="Pokédex de Kanto"
+  description="Explora los 151 Pokémon de Kanto: busca por nombre, número o tipo."
+>
+  <section class="space-y-6">
+    <!-- Encabezado -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+          Pokédex de Kanto
+        </h1>
+        <p class="text-sm text-slate-400 mt-1">
+          #001 Bulbasaur hasta #151 Mew · Haz clic en cualquiera para ver sus datos y rutas en Rojo Fuego.
+        </p>
+      </div>
+      <span
+        id="results-counter"
+        class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 self-start"
+      >
+        Mostrando {pokemonList.length} de {pokemonList.length}
+      </span>
+    </div>
+
+    <!-- Barra de búsqueda y filtro por tipo -->
+    <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 flex flex-col md:flex-row gap-3">
+      <div class="flex-1">
+        <label for="pokedex-search" class="sr-only">Buscar Pokémon</label>
+        <input
+          id="pokedex-search"
+          type="search"
+          placeholder="Buscar por nombre o número (ej. Pikachu, 25, Gengar)..."
+          class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-red-500"
+        />
+      </div>
+
+      <div class="flex gap-2">
+        <label for="type-filter" class="sr-only">Filtrar por tipo</label>
+        <select
+          id="type-filter"
+          class="flex-1 md:w-48 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-red-500"
+        >
+          <option value="">Todos los tipos</option>
+          {typesList.map((type) => (
+            <option value={type.id}>{type.name}</option>
+          ))}
+        </select>
+
+        <button
+          id="reset-filters"
+          type="button"
+          class="hidden px-3.5 py-2.5 rounded-xl border border-slate-700 text-xs font-semibold text-slate-300 hover:bg-slate-800 hover:text-white transition-colors cursor-pointer"
+        >
+          Limpiar
+        </button>
+      </div>
+    </div>
+
+    {loadError && (
+      <div class="p-4 rounded-xl bg-rose-950/60 border border-rose-800 text-rose-200 text-sm">
+        {loadError}
+      </div>
+    )}
+
+    <!-- Grid de Pokémon -->
+    <div
+      id="pokedex-grid"
+      class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4"
+    >
+      {pokemonList.map((p) => {
+        const paddedId = String(p.id).padStart(3, '0');
+        const sprite = p.sprites.officialArtwork || p.sprites.default;
+        const typeIds = p.types.map((t) => t.id).join(',');
+
+        return (
+          <a
+            href={`/pokedex/${p.id}`}
+            data-id={String(p.id)}
+            data-name={p.name.toLowerCase()}
+            data-slug={p.slug.toLowerCase()}
+            data-types={typeIds}
+            class="pokemon-card group flex flex-col items-center p-4 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-red-500/60 hover:bg-slate-900 transition-all"
+          >
+            <span class="self-start text-[11px] font-mono font-bold text-slate-500">
+              #{paddedId}
+            </span>
+
+            <div class="w-24 h-24 my-2 flex items-center justify-center">
+              {sprite ? (
+                <img
+                  src={sprite}
+                  alt={p.name}
+                  loading="lazy"
+                  width="96"
+                  height="96"
+                  class="w-24 h-24 object-contain group-hover:scale-110 transition-transform"
+                />
+              ) : (
+                <span class="text-xs text-slate-600">Sin imagen</span>
+              )}
+            </div>
+
+            <h2 class="text-sm sm:text-base font-bold text-white group-hover:text-red-400 transition-colors capitalize text-center">
+              {p.name}
+            </h2>
+
+            <div class="flex flex-wrap justify-center gap-1.5 mt-2">
+              {p.types.map((t) => (
+                <span
+                  class="px-2 py-0.5 rounded-md text-[11px] font-bold text-white"
+                  style={`background-color: ${t.color}; text-shadow: 0 1px 2px rgba(0,0,0,0.45);`}
+                >
+                  {t.name}
+                </span>
+              ))}
+            </div>
+          </a>
+        );
+      })}
+    </div>
+
+    <!-- Estado sin resultados -->
+    <div
+      id="no-results"
+      class="hidden text-center py-12 px-4 rounded-2xl border border-dashed border-slate-800 text-slate-400 text-sm"
+    >
+      No se encontró ningún Pokémon con esos filtros.
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const searchInput = document.getElementById('pokedex-search') as HTMLInputElement;
+  const typeSelect = document.getElementById('type-filter') as HTMLSelectElement;
+  const resetBtn = document.getElementById('reset-filters') as HTMLButtonElement;
+  const counterEl = document.getElementById('results-counter') as HTMLSpanElement;
+  const noResultsEl = document.getElementById('no-results') as HTMLDivElement;
+  const cards = Array.from(document.querySelectorAll<HTMLAnchorElement>('.pokemon-card'));
+
+  const normalize = (str: string) =>
+    str.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+  function applyFilters() {
+    const term = normalize(searchInput.value);
+    const selectedType = typeSelect.value;
+    let visibleCount = 0;
+
+    for (const card of cards) {
+      const id = card.dataset.id || '';
+      const name = normalize(card.dataset.name || '');
+      const slug = normalize(card.dataset.slug || '');
+      const types = (card.dataset.types || '').split(',');
+
+      const matchesSearch =
+        !term || id === term || id.padStart(3, '0').includes(term) || name.includes(term) || slug.includes(term);
+      const matchesType = !selectedType || types.includes(selectedType);
+
+      const isVisible = matchesSearch && matchesType;
+      card.classList.toggle('hidden', !isVisible);
+      if (isVisible) visibleCount++;
+    }
+
+    counterEl.textContent = `Mostrando ${visibleCount} de ${cards.length}`;
+    noResultsEl.classList.toggle('hidden', visibleCount > 0);
+    resetBtn.classList.toggle('hidden', !term && !selectedType);
+  }
+
+  // Lee ?search= si el usuario llegó desde el formulario del Home
+  const urlParams = new URLSearchParams(window.location.search);
+  const initialSearch = urlParams.get('search');
+  if (initialSearch) {
+    searchInput.value = initialSearch;
+    applyFilters();
+  }
+
+  searchInput.addEventListener('input', applyFilters);
+  typeSelect.addEventListener('change', applyFilters);
+  resetBtn.addEventListener('click', () => {
+    searchInput.value = '';
+    typeSelect.value = '';
+    applyFilters();
+  });
+</script>

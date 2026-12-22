@@ -46,6 +46,72 @@ export interface DefenseMatchupResult {
   };
 }
 
+export interface PokemonStatItem {
+  key: string;
+  label: string;
+  value: number;
+}
+
+export interface EvolutionNode {
+  id: number;
+  slug: string;
+  name: string;
+  sprite: string | null;
+  conditions: string[];
+  evolvesTo: EvolutionNode[];
+}
+
+export interface PokemonGameAvailability {
+  gameId: string;
+  gameName: string;
+  era: TypeEra;
+  isExclusive: boolean;
+  exclusiveLocations: string[];
+  exclusiveWarning: string | null;
+  locations: {
+    routeId: string;
+    routeName: string;
+    requiredHm: string[];
+    method: string;
+    minLevel: number;
+    maxLevel: number;
+    rate: string;
+    notes?: string;
+  }[];
+}
+
+export interface PokemonDetail {
+  id: number;
+  slug: string;
+  name: string;
+  era: TypeEra;
+  category?: string;
+  description?: string | null;
+  heightMeters?: number;
+  weightKg?: number;
+  types: TypeSummary[];
+  abilities?: {
+    slug: string;
+    name: string;
+    isHidden: boolean;
+  }[];
+  sprites: {
+    default: string | null;
+    shiny?: string | null;
+    officialArtwork: string | null;
+    officialArtworkShiny?: string | null;
+    firered?: string | null;
+    fireredShiny?: string | null;
+  };
+  stats: {
+    items: PokemonStatItem[];
+    total: number;
+  };
+  matchup: DefenseMatchupResult;
+  evolutionChain: EvolutionNode[];
+  gameLocation?: PokemonGameAvailability[];
+}
+
 async function apiFetch<T>(path: string): Promise<T> {
   const res = await fetch(`${API_BASE_URL}${path}`);
   if (!res.ok) {
@@ -88,5 +154,16 @@ export const api = {
       era,
     });
     return apiFetch<DefenseMatchupResult>(`/types/matchup?${query.toString()}`);
+  },
+
+  getPokemonDetail: (
+    idOrName: string | number,
+    params?: { era?: TypeEra; game?: string }
+  ) => {
+    const query = new URLSearchParams();
+    if (params?.era) query.set('era', params.era);
+    if (params?.game) query.set('game', params.game);
+    const qs = query.toString();
+    return apiFetch<PokemonDetail>(`/pokedex/${idOrName}${qs ? `?${qs}` : ''}`);
   },
 };
