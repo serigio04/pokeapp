@@ -112,6 +112,116 @@ export interface PokemonDetail {
   gameLocation?: PokemonGameAvailability[];
 }
 
+export interface TrainerPokemon {
+  pokemonId?: number;
+  name: string;
+  level: number;
+  types?: string[];
+  moves?: string[];
+}
+
+export interface GymGuide {
+  id?: string;
+  order?: number;
+  number?: number;
+  leader?: string;
+  name?: string;
+  city?: string;
+  location?: string;
+  badge?: string;
+  type?: string;
+  specialty?: string;
+  specialtyType?: string;
+  recommendedLevel?: string | number;
+  reward?: string;
+  tm?: string;
+  tip?: string;
+  tips?: string | string[];
+  strategy?: string;
+  team?: TrainerPokemon[];
+}
+
+export interface EliteFourMember {
+  id?: string;
+  order?: number;
+  name: string;
+  type?: string;
+  specialty?: string;
+  specialtyType?: string;
+  recommendedLevel?: string | number;
+  tip?: string;
+  tips?: string | string[];
+  strategy?: string;
+  team?: TrainerPokemon[];
+}
+
+export interface ChampionGuide {
+  name?: string;
+  title?: string;
+  tip?: string;
+  tips?: string | string[];
+  strategy?: string;
+  // Soporta equipo fijo o variantes según el inicial elegido
+  team?: TrainerPokemon[];
+  teamsByStarter?: Record<string, TrainerPokemon[]>;
+  variants?: Record<string, TrainerPokemon[]>;
+}
+
+export interface RouteEncounter {
+  pokemonId: number;
+  name: string;
+  method: string;
+  minLevel: number;
+  maxLevel: number;
+  rate: string;
+  notes?: string;
+}
+
+export interface RouteGuide {
+  id: string;
+  name: string;
+  order: number;
+  connectsTo: string[];
+  requiredHm: string[];
+  encounters: RouteEncounter[];
+}
+
+export interface GuideExclusives {
+  available: {
+    pokemonId: number;
+    name: string;
+    locations: string[];
+    notes?: string;
+  }[];
+  unavailable: {
+    pokemonId: number;
+    name: string;
+    counterpartGame: string;
+    notes?: string;
+  }[];
+}
+
+export interface GuideTip {
+  id: string;
+  category: string;
+  title: string;
+  location: string;
+  content: string;
+}
+
+export interface GuideDetail extends GuideSummary {
+  gyms?: GymGuide[];
+  eliteFour?: EliteFourMember[];
+  champion?: ChampionGuide;
+  league?: {
+    eliteFour?: EliteFourMember[];
+    champion?: ChampionGuide;
+  };
+  routes: RouteGuide[];
+  exclusives: GuideExclusives;
+  tips: GuideTip[];
+}
+
 async function apiFetch<T>(path: string): Promise<T> {
   const res = await fetch(`${API_BASE_URL}${path}`);
   if (!res.ok) {
@@ -165,5 +275,10 @@ export const api = {
     if (params?.game) query.set('game', params.game);
     const qs = query.toString();
     return apiFetch<PokemonDetail>(`/pokedex/${idOrName}${qs ? `?${qs}` : ''}`);
+  },
+
+  getGuide: async (gameId: string): Promise<GuideDetail> => {
+    const res = await apiFetch<GuideDetail | { guide: GuideDetail }>(`/guides/${gameId}`);
+    return 'guide' in res ? res.guide : res;
   },
 };

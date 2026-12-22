@@ -1,0 +1,636 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { api, type GuideDetail, type TrainerPokemon } from '../../services/api';
+
+let guide: GuideDetail | null = null;
+let loadError = '';
+
+try {
+  guide = await api.getGuide('rojo-fuego');
+} catch (err) {
+  loadError =
+    err instanceof Error ? err.message : 'No se pudo cargar la guía de Pokémon Rojo Fuego.';
+}
+
+const gyms = guide?.gyms ?? [];
+const eliteFour = guide?.eliteFour ?? guide?.league?.eliteFour ?? [];
+const champion = guide?.champion ?? guide?.league?.champion ?? null;
+const routes = [...(guide?.routes ?? [])].sort((a, b) => a.order - b.order);
+const exclusives = guide?.exclusives ?? { available: [], unavailable: [] };
+const tips = guide?.tips ?? [];
+
+// Normaliza variantes del Campeón según inicial
+const championVariants: Record<string, TrainerPokemon[]> =
+  champion?.teamsByStarter ?? champion?.variants ?? {};
+const starterKeys = Object.keys(championVariants);
+
+const formatTip = (val?: string | string[]) =>
+  Array.isArray(val) ? val.join(' ') : val || '';
+
+const TIP_CATEGORIES: Record<string, string> = {
+  all: 'Todos',
+  'mo-mt': 'MO / MT',
+  progreso: 'Progreso',
+  objetos: 'Objetos clave',
+  'pokemon-especiales': 'Pokémon especiales',
+  legendarios: 'Legendarios',
+};
+
+const starterLabels: Record<string, string> = {
+  bulbasaur: 'Elegiste a Bulbasaur',
+  charmander: 'Elegiste a Charmander',
+  squirtle: 'Elegiste a Squirtle',
+};
+
+const spriteUrl = (id?: number) =>
+  id
+    ? `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`
+    : null;
+---
+
+<BaseLayout
+  title="Guía Pokémon Rojo Fuego"
+  description="Guía completa de Pokémon Rojo Fuego: 8 gimnasios, Alto Mando, Campeón, 37 rutas, exclusivos y tips."
+>
+  {loadError || !guide ? (
+    <div class="p-6 rounded-2xl bg-rose-950/60 border border-rose-800 text-rose-200 text-sm">
+      {loadError || 'Guía no encontrada.'}
+    </div>
+  ) : (
+    <section class="space-y-6">
+      <!-- Encabezado -->
+      <header class="p-6 rounded-2xl bg-gradient-to-br from-red-950/60 via-slate-900 to-slate-900 border border-red-500/30 space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-red-600 text-white">
+            Generación {guide.generation}
+          </span>
+          <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-800 text-slate-300">
+            Región {guide.region}
+          </span>
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+          Guía de {guide.name}
+        </h1>
+        {guide.summary && (
+          <p class="text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed">
+            {guide.summary}
+          </p>
+        )}
+      </header>
+
+      <!-- Navegación por pestañas (scroll horizontal en móvil) -->
+      <div
+        class="flex gap-2 overflow-x-auto pb-1 border-b border-slate-800"
+        role="tablist"
+        aria-label="Secciones de la guía"
+      >
+        {[
+          { id: 'gimnasios', label: `Gimnasios (${gyms.length})` },
+          { id: 'liga', label: 'Liga Pokémon' },
+          { id: 'rutas', label: `Rutas y Pokémon (${routes.length})` },
+          { id: 'exclusivos', label: 'Exclusivos' },
+          { id: 'tips', label: `Tips y Secretos (${tips.length})` },
+        ].map((tab, idx) => (
+          <button
+            type="button"
+            role="tab"
+            data-tab-target={tab.id}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            class:list={[
+              'guide-tab shrink-0 px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer border-b-2',
+              idx === 0
+                ? 'border-red-500 text-white bg-slate-900/90'
+                : 'border-transparent text-slate-400 hover:text-white hover:bg-slate-900/40',
+            ]}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      <!-- TAB 1: GIMNASIOS -->
+      <div id="tab-gimnasios" class="tab-panel space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          {gyms.map((gym, index) => {
+            const gymNumber = gym.order ?? gym.number ?? index + 1;
+            const leaderName = gym.leader ?? gym.name ?? `Líder #${gymNumber}`;
+            const city = gym.city ?? gym.location ?? '';
+            const specialty = gym.specialtyType ?? gym.specialty ?? gym.type ?? '';
+            const tipText = formatTip(gym.tips ?? gym.tip ?? gym.strategy);
+
+            return (
+              <article class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-4 flex flex-col justify-between">
+                <div class="space-y-3">
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <span class="text-[11px] font-mono font-bold text-red-400 uppercase">
+                        Gimnasio #{gymNumber} {city ? `· ${city}` : ''}
+                      </span>
+                      <h2 class="text-xl font-extrabold text-white">{leaderName}</h2>
+                    </div>
+
+                    <div class="flex flex-col items-end gap-1">
+                      {specialty && (
+                        <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-slate-800 text-amber-300">
+                          Tipo {specialty}
+                        </span>
+                      )}
+                      {gym.badge && (
+                        <span class="text-[11px] text-slate-400">{gym.badge}</span>
+                      )}
+                    </div>
+                  </div>
+
+                  {gym.team && gym.team.length > 0 && (
+                    <div class="flex flex-wrap gap-2 pt-1">
+                      {gym.team.map((mon) => {
+                        const img = spriteUrl(mon.pokemonId);
+                        const Wrapper = mon.pokemonId ? 'a' : 'div';
+                        return (
+                          <Wrapper
+                            href={mon.pokemonId ? `/pokedex/${mon.pokemonId}` : undefined}
+                            class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-red-500/50 transition-colors"
+                          >
+                            {img && (
+                              <img src={img} alt={mon.name} loading="lazy" class="w-8 h-8 object-contain" />
+                            )}
+                            <div class="leading-tight">
+                              <span class="block text-xs font-bold text-white">{mon.name}</span>
+                              <span class="block text-[11px] font-mono text-slate-400">Nv. {mon.level}</span>
+                            </div>
+                          </Wrapper>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+
+                {(tipText || gym.reward || gym.tm) && (
+                  <div class="pt-3 border-t border-slate-800/80 space-y-1.5 text-xs">
+                    {tipText && <p class="text-slate-300 leading-relaxed">{tipText}</p>}
+                    {(gym.reward || gym.tm) && (
+                      <p class="text-emerald-400 font-medium">
+                        Recompensa: {gym.reward || gym.tm}
+                      </p>
+                    )}
+                  </div>
+                )}
+              </article>
+            );
+          })}
+        </div>
+      </div>
+
+      <!-- TAB 2: LIGA POKÉMON -->
+      <div id="tab-liga" class="tab-panel hidden space-y-6">
+        <div class="space-y-3">
+          <h2 class="text-lg font-bold text-white">Alto Mando (Meseta Añil)</h2>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            {eliteFour.map((member, idx) => {
+              const specialty = member.specialtyType ?? member.specialty ?? member.type ?? '';
+              const tipText = formatTip(member.tips ?? member.tip ?? member.strategy);
+
+              return (
+                <article class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <div>
+                      <span class="text-[11px] font-mono text-slate-500 uppercase">
+                        Combate #{member.order ?? idx + 1}
+                      </span>
+                      <h3 class="text-lg font-extrabold text-white">{member.name}</h3>
+                    </div>
+                    {specialty && (
+                      <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-slate-800 text-sky-300">
+                        Tipo {specialty}
+                      </span>
+                    )}
+                  </div>
+
+                  {member.team && member.team.length > 0 && (
+                    <div class="flex flex-wrap gap-2">
+                      {member.team.map((mon) => {
+                        const img = spriteUrl(mon.pokemonId);
+                        const Wrapper = mon.pokemonId ? 'a' : 'div';
+                        return (
+                          <Wrapper
+                            href={mon.pokemonId ? `/pokedex/${mon.pokemonId}` : undefined}
+                            class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-sky-500/50 transition-colors"
+                          >
+                            {img && (
+                              <img src={img} alt={mon.name} loading="lazy" class="w-8 h-8 object-contain" />
+                            )}
+                            <div class="leading-tight">
+                              <span class="block text-xs font-bold text-white">{mon.name}</span>
+                              <span class="block text-[11px] font-mono text-slate-400">Nv. {mon.level}</span>
+                            </div>
+                          </Wrapper>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  {tipText && (
+                    <p class="text-xs text-slate-300 pt-2 border-t border-slate-800/80 leading-relaxed">
+                      {tipText}
+                    </p>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+        </div>
+
+        <!-- Campeón -->
+        {champion && (
+          <div class="p-6 rounded-2xl bg-gradient-to-br from-amber-950/40 via-slate-900 to-slate-900 border border-amber-500/40 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <span class="text-xs font-mono font-bold text-amber-400 uppercase">
+                  Combate Final · Campeón
+                </span>
+                <h2 class="text-2xl font-extrabold text-white">
+                  {champion.name || 'Campeón (Tu Rival)'}
+                </h2>
+              </div>
+
+              {starterKeys.length > 0 && (
+                <div class="flex flex-wrap gap-1.5" role="group" aria-label="Inicial elegido">
+                  {starterKeys.map((key, idx) => (
+                    <button
+                      type="button"
+                      data-starter-btn={key}
+                      class:list={[
+                        'starter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer border',
+                        idx === 0
+                          ? 'bg-amber-500 text-slate-950 border-amber-400'
+                          : 'bg-slate-900 text-slate-300 border-slate-700 hover:text-white',
+                      ]}
+                    >
+                      {starterLabels[key.toLowerCase()] || key}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {starterKeys.length > 0 ? (
+              starterKeys.map((key, idx) => (
+                <div
+                  data-starter-panel={key}
+                  class:list={['starter-panel grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5', idx !== 0 && 'hidden']}
+                >
+                  {championVariants[key].map((mon) => {
+                    const img = spriteUrl(mon.pokemonId);
+                    const Wrapper = mon.pokemonId ? 'a' : 'div';
+                    return (
+                      <Wrapper
+                        href={mon.pokemonId ? `/pokedex/${mon.pokemonId}` : undefined}
+                        class="flex flex-col items-center p-3 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-amber-500/60 transition-colors text-center"
+                      >
+                        {img && (
+                          <img src={img} alt={mon.name} loading="lazy" class="w-12 h-12 object-contain" />
+                        )}
+                        <span class="text-xs font-bold text-white mt-1">{mon.name}</span>
+                        <span class="text-[11px] font-mono text-amber-400">Nv. {mon.level}</span>
+                      </Wrapper>
+                    );
+                  })}
+                </div>
+              ))
+            ) : champion.team && champion.team.length > 0 ? (
+              <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5">
+                {champion.team.map((mon) => {
+                  const img = spriteUrl(mon.pokemonId);
+                  const Wrapper = mon.pokemonId ? 'a' : 'div';
+                  return (
+                    <Wrapper
+                      href={mon.pokemonId ? `/pokedex/${mon.pokemonId}` : undefined}
+                      class="flex flex-col items-center p-3 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-amber-500/60 transition-colors text-center"
+                    >
+                      {img && <img src={img} alt={mon.name} loading="lazy" class="w-12 h-12 object-contain" />}
+                      <span class="text-xs font-bold text-white mt-1">{mon.name}</span>
+                      <span class="text-[11px] font-mono text-amber-400">Nv. {mon.level}</span>
+                    </Wrapper>
+                  );
+                })}
+              </div>
+            ) : null}
+
+            {formatTip(champion.tips ?? champion.tip ?? champion.strategy) && (
+              <p class="text-xs sm:text-sm text-slate-300 pt-2 border-t border-slate-800/80">
+                {formatTip(champion.tips ?? champion.tip ?? champion.strategy)}
+              </p>
+            )}
+          </div>
+        )}
+      </div>
+
+      <!-- TAB 3: RUTAS Y LOCALIZADOR -->
+      <div id="tab-rutas" class="tab-panel hidden space-y-4">
+        <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 flex flex-col sm:flex-row sm:items-center gap-3">
+          <input
+            id="route-search"
+            type="search"
+            placeholder="Buscar ruta o Pokémon (ej. Bosque Verde, Pikachu, Dratini, Surf)..."
+            class="flex-1 px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-red-500"
+          />
+          <span id="route-counter" class="text-xs font-semibold text-slate-400 shrink-0">
+            {routes.length} zonas
+          </span>
+        </div>
+
+        <div id="routes-list" class="space-y-3">
+          {routes.map((route) => {
+            const searchableText = [
+              route.name,
+              ...route.connectsTo,
+              ...route.requiredHm,
+              ...route.encounters.map((e) => e.name),
+            ]
+              .join(' ')
+              .toLowerCase();
+
+            return (
+              <details
+                class="route-card group rounded-2xl bg-slate-900/80 border border-slate-800 open:border-slate-700"
+                data-search={searchableText}
+              >
+                <summary class="flex flex-wrap items-center justify-between gap-2 p-4 cursor-pointer list-none">
+                  <div class="flex items-center gap-3">
+                    <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-400">
+                      #{route.order}
+                    </span>
+                    <div>
+                      <h3 class="text-sm sm:text-base font-bold text-white group-hover:text-red-400 transition-colors">
+                        {route.name}
+                      </h3>
+                      {route.connectsTo.length > 0 && (
+                        <p class="text-[11px] text-slate-400">
+                          Conecta con: {route.connectsTo.join(' · ')}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-2">
+                    {route.requiredHm.map((hm) => (
+                      <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                        {hm}
+                      </span>
+                    ))}
+                    <span class="text-xs text-slate-400">
+                      {route.encounters.length} Pokémon ▾
+                    </span>
+                  </div>
+                </summary>
+
+                <div class="px-4 pb-4 pt-2 border-t border-slate-800/80 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                  {route.encounters.map((enc) => (
+                    <a
+                      href={`/pokedex/${enc.pokemonId}`}
+                      class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-red-500/50 transition-colors"
+                    >
+                      <div class="flex items-center gap-2.5 min-w-0">
+                        <img
+                          src={spriteUrl(enc.pokemonId)!}
+                          alt={enc.name}
+                          loading="lazy"
+                          class="w-10 h-10 object-contain shrink-0"
+                        />
+                        <div class="min-w-0">
+                          <span class="block text-sm font-bold text-white truncate">
+                            {enc.name}
+                          </span>
+                          <span class="block text-[11px] text-slate-400 truncate">
+                            {enc.method} · Nv. {enc.minLevel === enc.maxLevel ? enc.minLevel : `${enc.minLevel}–${enc.maxLevel}`}
+                          </span>
+                        </div>
+                      </div>
+                      <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-slate-800 text-emerald-400 shrink-0">
+                        {enc.rate}
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              </details>
+            );
+          })}
+        </div>
+
+        <div
+          id="routes-empty"
+          class="hidden text-center py-10 rounded-2xl border border-dashed border-slate-800 text-slate-400 text-sm"
+        >
+          No se encontró ninguna ruta o Pokémon con esa búsqueda.
+        </div>
+      </div>
+
+      <!-- TAB 4: EXCLUSIVOS -->
+      <div id="tab-exclusivos" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="p-5 rounded-2xl bg-slate-900/80 border border-emerald-500/30 space-y-4">
+          <div>
+            <span class="text-xs font-bold uppercase text-emerald-400">Disponibles aquí</span>
+            <h2 class="text-xl font-extrabold text-white">Exclusivos de Rojo Fuego</h2>
+          </div>
+
+          <div class="space-y-2.5">
+            {exclusives.available.map((item) => (
+              <a
+                href={`/pokedex/${item.pokemonId}`}
+                class="flex items-center gap-3 p-3 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-emerald-500/50 transition-colors"
+              >
+                <img
+                  src={spriteUrl(item.pokemonId)!}
+                  alt={item.name}
+                  loading="lazy"
+                  class="w-11 h-11 object-contain shrink-0"
+                />
+                <div class="min-w-0">
+                  <strong class="block text-sm text-white">
+                    #{String(item.pokemonId).padStart(3, '0')} {item.name}
+                  </strong>
+                  <span class="block text-xs text-slate-400">
+                    {item.locations.join(', ')}
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-slate-900/80 border border-rose-500/30 space-y-4">
+          <div>
+            <span class="text-xs font-bold uppercase text-rose-400">Requieren intercambio</span>
+            <h2 class="text-xl font-extrabold text-white">Exclusivos de Verde Hoja</h2>
+          </div>
+
+          <div class="space-y-2.5">
+            {exclusives.unavailable.map((item) => (
+              <a
+                href={`/pokedex/${item.pokemonId}`}
+                class="flex items-center gap-3 p-3 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-rose-500/50 transition-colors"
+              >
+                <img
+                  src={spriteUrl(item.pokemonId)!}
+                  alt={item.name}
+                  loading="lazy"
+                  class="w-11 h-11 object-contain shrink-0 opacity-80"
+                />
+                <div class="min-w-0">
+                  <strong class="block text-sm text-white">
+                    #{String(item.pokemonId).padStart(3, '0')} {item.name}
+                  </strong>
+                  <span class="block text-xs text-rose-300/80">
+                    Solo en {item.counterpartGame}
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: TIPS Y SECRETOS -->
+      <div id="tab-tips" class="tab-panel hidden space-y-4">
+        <div class="flex flex-wrap gap-2">
+          {Object.entries(TIP_CATEGORIES).map(([catKey, catLabel], idx) => (
+            <button
+              type="button"
+              data-tip-cat={catKey}
+              class:list={[
+                'tip-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer border',
+                idx === 0
+                  ? 'bg-red-600 text-white border-red-500'
+                  : 'bg-slate-900 text-slate-300 border-slate-800 hover:text-white',
+              ]}
+            >
+              {catLabel}
+            </button>
+          ))}
+        </div>
+
+        <div id="tips-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {tips.map((tip) => (
+            <article
+              data-category={tip.category}
+              class="tip-card p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-2"
+            >
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-800 text-amber-300">
+                  {TIP_CATEGORIES[tip.category] || tip.category}
+                </span>
+                <span class="text-[11px] text-slate-400 text-right">{tip.location}</span>
+              </div>
+              <h3 class="text-base font-bold text-white">{tip.title}</h3>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">{tip.content}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<script>
+  // 1. Cambio de pestañas principales
+  const tabs = document.querySelectorAll<HTMLButtonElement>('.guide-tab');
+  const panels = document.querySelectorAll<HTMLElement>('.tab-panel');
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.tabTarget;
+
+      tabs.forEach((t) => {
+        const active = t.dataset.tabTarget === target;
+        t.setAttribute('aria-selected', String(active));
+        t.classList.toggle('border-red-500', active);
+        t.classList.toggle('text-white', active);
+        t.classList.toggle('bg-slate-900/90', active);
+        t.classList.toggle('border-transparent', !active);
+        t.classList.toggle('text-slate-400', !active);
+      });
+
+      panels.forEach((panel) => {
+        panel.classList.toggle('hidden', panel.id !== `tab-${target}`);
+      });
+    });
+  });
+
+  // 2. Selector de inicial para el equipo del Campeón
+  const starterBtns = document.querySelectorAll<HTMLButtonElement>('.starter-btn');
+  const starterPanels = document.querySelectorAll<HTMLElement>('.starter-panel');
+
+  starterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.starterBtn;
+
+      starterBtns.forEach((b) => {
+        const active = b.dataset.starterBtn === key;
+        b.classList.toggle('bg-amber-500', active);
+        b.classList.toggle('text-slate-950', active);
+        b.classList.toggle('border-amber-400', active);
+        b.classList.toggle('bg-slate-900', !active);
+        b.classList.toggle('text-slate-300', !active);
+        b.classList.toggle('border-slate-700', !active);
+      });
+
+      starterPanels.forEach((panel) => {
+        panel.classList.toggle('hidden', panel.dataset.starterPanel !== key);
+      });
+    });
+  });
+
+  // 3. Buscador en tiempo real de Rutas / Pokémon
+  const routeSearch = document.getElementById('route-search') as HTMLInputElement | null;
+  const routeCounter = document.getElementById('route-counter') as HTMLSpanElement | null;
+  const routesEmpty = document.getElementById('routes-empty') as HTMLDivElement | null;
+  const routeCards = Array.from(document.querySelectorAll<HTMLDetailsElement>('.route-card'));
+
+  const normalize = (str: string) =>
+    str.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+  routeSearch?.addEventListener('input', () => {
+    const term = normalize(routeSearch.value);
+    let visible = 0;
+
+    for (const card of routeCards) {
+      const haystack = normalize(card.dataset.search || '');
+      const match = !term || haystack.includes(term);
+      card.classList.toggle('hidden', !match);
+      if (match) {
+        visible++;
+        // Abre automáticamente las rutas coincidentes al buscar un Pokémon concreto
+        if (term.length >= 3) card.open = true;
+      }
+      if (!term) card.open = false;
+    }
+
+    if (routeCounter) routeCounter.textContent = `${visible} de ${routeCards.length} zonas`;
+    routesEmpty?.classList.toggle('hidden', visible > 0);
+  });
+
+  // 4. Filtro de categorías en Tips
+  const tipBtns = document.querySelectorAll<HTMLButtonElement>('.tip-cat-btn');
+  const tipCards = document.querySelectorAll<HTMLElement>('.tip-card');
+
+  tipBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.tipCat || 'all';
+
+      tipBtns.forEach((b) => {
+        const active = b.dataset.tipCat === cat;
+        b.classList.toggle('bg-red-600', active);
+        b.classList.toggle('text-white', active);
+        b.classList.toggle('border-red-500', active);
+        b.classList.toggle('bg-slate-900', !active);
+        b.classList.toggle('text-slate-300', !active);
+        b.classList.toggle('border-slate-800', !active);
+      });
+
+      tipCards.forEach((card) => {
+        const show = cat === 'all' || card.dataset.category === cat;
+        card.classList.toggle('hidden', !show);
+      });
+    });
+  });
+</script>
