@@ -1,0 +1,433 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { api, type TypeSummary } from '../services/api';
+
+let initialTypes: TypeSummary[] = [];
+let loadError = '';
+
+try {
+  const res = await api.getTypes('gen3');
+  initialTypes = res.types;
+} catch (err) {
+  loadError =
+    err instanceof Error ? err.message : 'No se pudo conectar con el backend de tipos.';
+}
+---
+
+<BaseLayout
+  title="Tabla de Tipos"
+  description="Calcula debilidades, resistencias e inmunidades de tipos en Pokémon Gen 1 y Rojo Fuego."
+>
+  <section class="space-y-8">
+    <!-- Encabezado y selector de era -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div class="space-y-2">
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+          Calculadora de Tabla de Tipos
+        </h1>
+        <p class="text-sm sm:text-base text-slate-400">
+          Selecciona 1 o 2 tipos del Pokémon rival para ver sus debilidades y qué ataques usar.
+        </p>
+      </div>
+
+      <!-- Switch de Era -->
+      <div
+        class="inline-flex p-1 rounded-xl bg-slate-900 border border-slate-800 self-start"
+        role="group"
+        aria-label="Selector de generación"
+      >
+        <button
+          type="button"
+          data-era="gen3"
+          class="era-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer bg-red-600 text-white"
+        >
+          Rojo Fuego (Gen 3 · 17)
+        </button>
+        <button
+          type="button"
+          data-era="gen1"
+          class="era-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer text-slate-400 hover:text-white"
+        >
+          Rojo / Azul (Gen 1 · 15)
+        </button>
+      </div>
+    </div>
+
+    <!-- Nota contextual de reglas según era -->
+    <p
+      id="era-note"
+      class="text-xs text-slate-400 bg-slate-900/70 border border-slate-800 rounded-xl px-4 py-2.5"
+    >
+      Reglas activas: <strong class="text-slate-200">Gen 3 (Rojo Fuego / Verde Hoja)</strong> — Incluye Acero y Siniestro (sin Hada). Acero resiste Fantasma y Siniestro.
+    </p>
+
+    {loadError && (
+      <div class="p-4 rounded-xl bg-rose-950/60 border border-rose-800 text-rose-200 text-sm">
+        {loadError}
+      </div>
+    )}
+
+    <!-- Selector de tipos -->
+    <div class="p-5 sm:p-6 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            Defensor (máx. 2):
+          </span>
+          <div id="selected-types" class="flex flex-wrap items-center gap-2">
+            <span class="text-xs text-slate-500 italic">Ningún tipo seleccionado</span>
+          </div>
+        </div>
+
+        <button
+          id="clear-btn"
+          type="button"
+          class="hidden text-xs font-medium text-slate-400 hover:text-white px-2.5 py-1 rounded-lg border border-slate-700 hover:bg-slate-800 transition-colors cursor-pointer"
+        >
+          Limpiar selección
+        </button>
+      </div>
+
+      <!-- Cuadrícula de botones de tipo -->
+      <div
+        id="types-grid"
+        class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 gap-2.5"
+        data-initial-types={JSON.stringify(initialTypes)}
+      >
+        {initialTypes.map((type) => (
+          <button
+            type="button"
+            data-type-id={type.id}
+            style={`--type-color: ${type.color}`}
+            class="type-btn relative px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white shadow-sm transition-all cursor-pointer opacity-90 hover:opacity-100 hover:scale-[1.02] border-2 border-transparent"
+          >
+            {type.name}
+          </button>
+        ))}
+      </div>
+
+      <!-- Ejemplos rápidos -->
+      <div class="pt-2 border-t border-slate-800/80 flex flex-wrap items-center gap-2 text-xs text-slate-400">
+        <span>Ejemplos rápidos:</span>
+        <button type="button" data-preset="fire,flying" class="preset-btn px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">
+          Charizard (Fuego/Volador)
+        </button>
+        <button type="button" data-preset="ghost,poison" class="preset-btn px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">
+          Gengar (Fantasma/Veneno)
+        </button>
+        <button type="button" data-preset="dragon,flying" class="preset-btn px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">
+          Dragonite (Dragón/Volador)
+        </button>
+        <button type="button" data-preset="psychic" class="preset-btn px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">
+          Alakazam (Psíquico)
+        </button>
+      </div>
+    </div>
+
+    <!-- Estado vacío / Resultados -->
+    <div
+      id="empty-state"
+      class="text-center py-12 px-4 rounded-2xl border border-dashed border-slate-800 text-slate-400 text-sm"
+    >
+      Elige 1 o 2 tipos arriba para calcular sus debilidades, resistencias y contraataques recomendados.
+    </div>
+
+    <div id="error-state" class="hidden p-4 rounded-xl bg-rose-950/60 border border-rose-800 text-rose-200 text-sm"></div>
+
+    <div id="results-panel" class="hidden space-y-6">
+      <!-- Banner de recomendación -->
+      <div class="p-5 rounded-2xl bg-gradient-to-r from-red-950/60 to-slate-900 border border-red-500/30 space-y-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-red-400">
+          Recomendación de combate
+        </span>
+        <p id="recommendation-summary" class="text-base sm:text-lg font-semibold text-white"></p>
+      </div>
+
+      <!-- Tarjetas de multiplicadores -->
+      <div id="multipliers-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .type-btn {
+    background-color: var(--type-color);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  }
+  .type-btn.is-selected {
+    border-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
+    opacity: 1;
+    transform: scale(1.03);
+  }
+</style>
+
+<script>
+  import {
+    api,
+    type TypeEra,
+    type TypeSummary,
+    type DefenseMatchupResult,
+  } from '../services/api';
+
+  const gridEl = document.getElementById('types-grid') as HTMLDivElement;
+  const selectedEl = document.getElementById('selected-types') as HTMLDivElement;
+  const clearBtn = document.getElementById('clear-btn') as HTMLButtonElement;
+  const eraNoteEl = document.getElementById('era-note') as HTMLParagraphElement;
+  const emptyStateEl = document.getElementById('empty-state') as HTMLDivElement;
+  const errorStateEl = document.getElementById('error-state') as HTMLDivElement;
+  const resultsPanelEl = document.getElementById('results-panel') as HTMLDivElement;
+  const summaryEl = document.getElementById('recommendation-summary') as HTMLParagraphElement;
+  const multipliersEl = document.getElementById('multipliers-grid') as HTMLDivElement;
+
+  const ERA_NOTES: Record<TypeEra, string> = {
+    gen3: 'Reglas activas: <strong>Gen 3 (Rojo Fuego / Verde Hoja)</strong> — Incluye Acero y Siniestro (sin Hada). Acero resiste Fantasma y Siniestro.',
+    gen1: 'Reglas activas: <strong>Gen 1 (Rojo / Azul / Amarillo)</strong> — 15 tipos originales. Bicho y Veneno se hacen x2 entre sí, Hielo es neutro ante Fuego y Psíquico es inmune a Fantasma.',
+  };
+
+  let currentEra: TypeEra = 'gen3';
+  let availableTypes: TypeSummary[] = JSON.parse(gridEl.dataset.initialTypes || '[]');
+  let selectedIds: string[] = [];
+
+  function createTypeBadge(type: TypeSummary): HTMLSpanElement {
+    const badge = document.createElement('span');
+    badge.textContent = type.name;
+    badge.className =
+      'inline-flex items-center px-3 py-1 rounded-lg text-xs font-bold text-white shadow-sm';
+    badge.style.backgroundColor = type.color;
+    badge.style.textShadow = '0 1px 2px rgba(0,0,0,0.45)';
+    return badge;
+  }
+
+  function renderTypesGrid() {
+    gridEl.innerHTML = '';
+    for (const type of availableTypes) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.dataset.typeId = type.id;
+      btn.textContent = type.name;
+      btn.style.setProperty('--type-color', type.color);
+      btn.className =
+        'type-btn relative px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white shadow-sm transition-all cursor-pointer opacity-90 hover:opacity-100 hover:scale-[1.02] border-2 border-transparent';
+
+      if (selectedIds.includes(type.id)) {
+        btn.classList.add('is-selected');
+      }
+
+      btn.addEventListener('click', () => toggleType(type.id));
+      gridEl.appendChild(btn);
+    }
+  }
+
+  function renderSelectedBar() {
+    selectedEl.innerHTML = '';
+    if (selectedIds.length === 0) {
+      const span = document.createElement('span');
+      span.className = 'text-xs text-slate-500 italic';
+      span.textContent = 'Ningún tipo seleccionado';
+      selectedEl.appendChild(span);
+      clearBtn.classList.add('hidden');
+      return;
+    }
+
+    clearBtn.classList.remove('hidden');
+    for (const id of selectedIds) {
+      const type = availableTypes.find((t) => t.id === id);
+      if (!type) continue;
+
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className =
+        'inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold text-white cursor-pointer hover:opacity-85';
+      chip.style.backgroundColor = type.color;
+      chip.style.textShadow = '0 1px 2px rgba(0,0,0,0.45)';
+      chip.innerHTML = `<span>${type.name}</span><span aria-hidden="true">×</span>`;
+      chip.addEventListener('click', () => toggleType(id));
+      selectedEl.appendChild(chip);
+    }
+  }
+
+  function renderMatchup(data: DefenseMatchupResult) {
+    summaryEl.textContent = data.recommendations.summary;
+    multipliersEl.innerHTML = '';
+
+    const groups: {
+      title: string;
+      badge: string;
+      badgeClass: string;
+      borderClass: string;
+      items: TypeSummary[];
+      hideIfEmpty?: boolean;
+      fullWidth?: boolean;
+    }[] = [
+      {
+        title: 'Debilidad crítica',
+        badge: 'x4',
+        badgeClass: 'bg-red-600 text-white',
+        borderClass: 'border-red-500/50',
+        items: data.damageTaken.x4,
+        hideIfEmpty: true,
+      },
+      {
+        title: 'Débil contra',
+        badge: 'x2',
+        badgeClass: 'bg-orange-500 text-white',
+        borderClass: 'border-orange-500/40',
+        items: data.damageTaken.x2,
+      },
+      {
+        title: 'Resiste',
+        badge: 'x0.5',
+        badgeClass: 'bg-emerald-600 text-white',
+        borderClass: 'border-emerald-500/40',
+        items: data.damageTaken.x0_5,
+      },
+      {
+        title: 'Resistencia doble',
+        badge: 'x0.25',
+        badgeClass: 'bg-teal-600 text-white',
+        borderClass: 'border-teal-500/40',
+        items: data.damageTaken.x0_25,
+        hideIfEmpty: true,
+      },
+      {
+        title: 'Inmune a',
+        badge: 'x0',
+        badgeClass: 'bg-violet-600 text-white',
+        borderClass: 'border-violet-500/40',
+        items: data.damageTaken.x0,
+        hideIfEmpty: true,
+      },
+      {
+        title: 'Daño neutro',
+        badge: 'x1',
+        badgeClass: 'bg-slate-700 text-slate-200',
+        borderClass: 'border-slate-800',
+        items: data.damageTaken.x1,
+        fullWidth: true,
+      },
+    ];
+
+    for (const group of groups) {
+      if (group.hideIfEmpty && group.items.length === 0) continue;
+
+      const card = document.createElement('div');
+      card.className = `p-5 rounded-2xl bg-slate-900/80 border ${group.borderClass} space-y-3 ${
+        group.fullWidth ? 'md:col-span-2' : ''
+      }`;
+
+      const header = document.createElement('div');
+      header.className = 'flex items-center justify-between gap-2';
+      header.innerHTML = `
+        <h2 class="text-sm font-bold text-slate-200">${group.title}</h2>
+        <span class="px-2.5 py-0.5 rounded-md text-xs font-extrabold ${group.badgeClass}">${group.badge}</span>
+      `;
+      card.appendChild(header);
+
+      const list = document.createElement('div');
+      list.className = 'flex flex-wrap gap-2';
+
+      if (group.items.length === 0) {
+        const none = document.createElement('span');
+        none.className = 'text-xs text-slate-500 italic';
+        none.textContent = 'Ninguno';
+        list.appendChild(none);
+      } else {
+        for (const t of group.items) {
+          list.appendChild(createTypeBadge(t));
+        }
+      }
+
+      card.appendChild(list);
+      multipliersEl.appendChild(card);
+    }
+  }
+
+  async function updateMatchup() {
+    errorStateEl.classList.add('hidden');
+    renderSelectedBar();
+    renderTypesGrid();
+
+    if (selectedIds.length === 0) {
+      resultsPanelEl.classList.add('hidden');
+      emptyStateEl.classList.remove('hidden');
+      return;
+    }
+
+    emptyStateEl.classList.add('hidden');
+
+    try {
+      const result = await api.getTypeMatchup(selectedIds, currentEra);
+      renderMatchup(result);
+      resultsPanelEl.classList.remove('hidden');
+    } catch (err) {
+      resultsPanelEl.classList.add('hidden');
+      errorStateEl.textContent =
+        err instanceof Error ? err.message : 'Error al calcular la efectividad.';
+      errorStateEl.classList.remove('hidden');
+    }
+  }
+
+  function toggleType(typeId: string) {
+    if (selectedIds.includes(typeId)) {
+      selectedIds = selectedIds.filter((id) => id !== typeId);
+    } else if (selectedIds.length < 2) {
+      selectedIds = [...selectedIds, typeId];
+    } else {
+      // Si ya hay 2 seleccionados, reemplaza el segundo para no bloquear al usuario
+      selectedIds = [selectedIds[0], typeId];
+    }
+    updateMatchup();
+  }
+
+  async function switchEra(era: TypeEra) {
+    if (era === currentEra) return;
+    currentEra = era;
+
+    document.querySelectorAll<HTMLButtonElement>('.era-btn').forEach((btn) => {
+      const active = btn.dataset.era === era;
+      btn.classList.toggle('bg-red-600', active);
+      btn.classList.toggle('text-white', active);
+      btn.classList.toggle('text-slate-400', !active);
+    });
+
+    eraNoteEl.innerHTML = ERA_NOTES[era];
+
+    try {
+      const res = await api.getTypes(era);
+      availableTypes = res.types;
+      const validIds = new Set(availableTypes.map((t) => t.id));
+      selectedIds = selectedIds.filter((id) => validIds.has(id));
+      updateMatchup();
+    } catch (err) {
+      errorStateEl.textContent =
+        err instanceof Error ? err.message : 'No se pudieron cargar los tipos de esta era.';
+      errorStateEl.classList.remove('hidden');
+    }
+  }
+
+  // Eventos iniciales
+  document.querySelectorAll<HTMLButtonElement>('.era-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const era = btn.dataset.era as TypeEra;
+      if (era) switchEra(era);
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('.preset-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const preset = btn.dataset.preset?.split(',') || [];
+      const validIds = new Set(availableTypes.map((t) => t.id));
+      selectedIds = preset.filter((id) => validIds.has(id)).slice(0, 2);
+      updateMatchup();
+    });
+  });
+
+  clearBtn.addEventListener('click', () => {
+    selectedIds = [];
+    updateMatchup();
+  });
+
+  // Engancha listeners a los botones precargados por Astro
+  renderTypesGrid();
+</script>

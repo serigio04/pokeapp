@@ -28,6 +28,24 @@ export interface GuideSummary {
   summary: string;
 }
 
+export interface DefenseMatchupResult {
+  era: TypeEra;
+  defenders: TypeSummary[];
+  damageTaken: {
+    x4: TypeSummary[];
+    x2: TypeSummary[];
+    x1: TypeSummary[];
+    x0_5: TypeSummary[];
+    x0_25: TypeSummary[];
+    x0: TypeSummary[];
+  };
+  recommendations: {
+    bestCounters: TypeSummary[];
+    avoidUsing: TypeSummary[];
+    summary: string;
+  };
+}
+
 async function apiFetch<T>(path: string): Promise<T> {
   const res = await fetch(`${API_BASE_URL}${path}`);
   if (!res.ok) {
@@ -63,4 +81,12 @@ export const api = {
 
   // Guías
   getGuides: () => apiFetch<{ guides: GuideSummary[] }>('/guides'),
+
+  getTypeMatchup: (types: string[], era: TypeEra = 'gen3') => {
+    const query = new URLSearchParams({
+      types: types.join(','),
+      era,
+    });
+    return apiFetch<DefenseMatchupResult>(`/types/matchup?${query.toString()}`);
+  },
 };
