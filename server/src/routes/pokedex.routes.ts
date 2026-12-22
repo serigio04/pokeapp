@@ -1,6 +1,6 @@
 import { Router, type Response } from 'express';
 import {
-  getKantoPokemonList,
+  getPokemonList,
   getPokemonDetail,
   getPokemonEvolution,
   getPokedexCacheStats,
@@ -23,14 +23,15 @@ function handleError(res: Response, error: unknown) {
   res.status(500).json({ error: message });
 }
 
-// GET /api/pokedex?search=char&type=fire&era=gen3 -> Lista filtrable de los 151 de Kanto
+// GET /api/pokedex?region=kanto&search=char&type=fire&era=gen3
 router.get('/', async (req, res) => {
   try {
+    const region = typeof req.query.region === 'string' ? req.query.region : undefined;
     const era = parseEra(req.query.era);
     const search = typeof req.query.search === 'string' ? req.query.search : undefined;
     const type = typeof req.query.type === 'string' ? req.query.type : undefined;
 
-    const result = await getKantoPokemonList({ era, search, type });
+    const result = await getPokemonList({ region, era, search, type });
     res.json(result);
   } catch (error) {
     handleError(res, error);

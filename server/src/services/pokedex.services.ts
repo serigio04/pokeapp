@@ -12,7 +12,6 @@ import {
 
 const POKEAPI_BASE_URL = process.env.POKEAPI_BASE_URL;
 
-const MAX_KANTO_ID = 151;
 const CACHE_TTL_MS = 1000 * 60 * 60 * 24;
 const REQUEST_TIMEOUT_MS = 10_000;
 const INDEX_BATCH_SIZE = 15;
@@ -132,8 +131,8 @@ interface CacheEntry<T> {
 // --- Caché en memoria con TTL y deduplicación ---
 const rawCache = new Map<string, CacheEntry<unknown>>();
 const inFlight = new Map<string, Promise<unknown>>();
-let rawKantoIndexCache: CacheEntry<RawPokemon[]> | null = null;
-let indexPromise: Promise<RawPokemon[]> | null = null;
+const regionIndexCache = new Map<string, CacheEntry<RawPokemon[]>>();
+const regionIndexPromises = new Map<string, Promise<RawPokemon[]>>();
 
 const ERA_MAX_GEN: Record<TypeEra, number> = {
   gen1: 1,
@@ -172,6 +171,27 @@ const PREFERRED_VERSIONS: Record<TypeEra, string[]> = {
   gen3: ['firered', 'leafgreen', 'emerald', 'red', 'blue'],
   gen1: ['red', 'blue', 'yellow', 'firered', 'leafgreen'],
 };
+
+// Configuracion de regiones
+export interface RegionConfig {
+  id: string;
+  name: string;
+  generation: number;
+  startId: number;
+  endId: number;
+}
+
+export const POKEMON_REGIONS: Record<string, RegionConfig> = {
+  kanto:  { id: 'kanto',  name: 'Kanto',  generation: 1, startId: 1,   endId: 151 },
+  johto:  { id: 'johto',  name: 'Johto',  generation: 2, startId: 152, endId: 251 },
+  hoenn:  { id: 'hoenn',  name: 'Hoenn',  generation: 3, startId: 252, endId: 386 },
+  sinnoh: { id: 'sinnoh', name: 'Sinnoh', generation: 4, startId: 387, endId: 493 },
+};
+
+const DEFAULT_REGION = 'kanto';
+const MAX_SUPPORTED_ID = Math.max(
+  ...Object.values(POKEMON_REGIONS).map((r) => r.endId)
+);
 
 // --- Utilidades ---
 function extractIdFromUrl(url: string): number {
@@ -280,10 +300,10 @@ async function getRawPokemonByIdOrName(idOrName: string): Promise<RawPokemon> {
   const numeric = Number(trimmed);
 
   if (trimmed !== '' && /^\d+$/.test(trimmed)) {
-    if (numeric < 1 || numeric > MAX_KANTO_ID) {
+    if (numeric < 1 || numeric > MAX_SUPPORTED_ID) {
       throw new PokedexError(
         404,
-        `Pokemon no disponible en este momento, disponibles solo: (#1 al #${MAX_KANTO_ID}).`
+        `Pokémon no disponible en este momento (disponibles del #1 al #${MAX_SUPPORTED_ID}).`
       );
     }
     return fetchPokeApi<RawPokemon>(`${POKEAPI_BASE_URL}/pokemon/${numeric}`);
@@ -295,25 +315,40 @@ async function getRawPokemonByIdOrName(idOrName: string): Promise<RawPokemon> {
   }
 
   const pokemon = await fetchPokeApi<RawPokemon>(`${POKEAPI_BASE_URL}/pokemon/${slug}`);
-  if (pokemon.id > MAX_KANTO_ID) {
+  if (pokemon.id > MAX_SUPPORTED_ID) {
     throw new PokedexError(
       404,
-      `${formatDisplayName(pokemon.name)} (#${pokemon.id}) no pertenece a la Pokédex de Kanto (#1–#${MAX_KANTO_ID}).`
+      `${formatDisplayName(pokemon.name)} (#${pokemon.id}) aún no está disponible (máximo #${MAX_SUPPORTED_ID}).`
     );
   }
   return pokemon;
 }
 
-// --- Índice de los 151 Pokémon con carga en lotes ---
-async function loadRawKantoIndex(): Promise<RawPokemon[]> {
-  if (rawKantoIndexCache && rawKantoIndexCache.expiresAt > Date.now()) {
-    return rawKantoIndexCache.value;
+// --- Índice de los Pokémon con carga en lotes ---
+function resolveRegion(regionId?: string): RegionConfig {
+  const key = (regionId || DEFAULT_REGION).trim().toLowerCase();
+  const region = POKEMON_REGIONS[key];
+  if (!region) {
+    throw new PokedexError(
+      400,
+      `Región "${regionId}" no válida. Regiones disponibles: ${Object.keys(POKEMON_REGIONS).join(', ')}.`
+    );
+  }
+  return region;
+}
+
+async function loadRegionIndex(region: RegionConfig): Promise<RawPokemon[]> {
+  const cached = regionIndexCache.get(region.id);
+  if (cached && cached.expiresAt > Date.now()) {
+    return cached.value;
   }
 
-  if (indexPromise) return indexPromise;
+  const pending = regionIndexPromises.get(region.id);
+  if (pending) return pending;
 
-  indexPromise = (async () => {
-    const ids = Array.from({ length: MAX_KANTO_ID }, (_, idx) => idx + 1);
+  const promise = (async () => {
+    const length = region.endId - region.startId + 1;
+    const ids = Array.from({ length }, (_, idx) => region.startId + idx);
     const results: RawPokemon[] = [];
 
     for (let i = 0; i < ids.length; i += INDEX_BATCH_SIZE) {
@@ -325,13 +360,17 @@ async function loadRawKantoIndex(): Promise<RawPokemon[]> {
     }
 
     results.sort((a, b) => a.id - b.id);
-    rawKantoIndexCache = { value: results, expiresAt: Date.now() + CACHE_TTL_MS };
+    regionIndexCache.set(region.id, {
+      value: results,
+      expiresAt: Date.now() + CACHE_TTL_MS,
+    });
     return results;
   })().finally(() => {
-    indexPromise = null;
+    regionIndexPromises.delete(region.id);
   });
 
-  return indexPromise;
+  regionIndexPromises.set(region.id, promise);
+  return promise;
 }
 
 // --- Construcción de línea evolutiva filtrada a Kanto ---
@@ -367,14 +406,14 @@ function formatEvolutionConditions(details: RawEvolutionDetail[]): string[] {
   return [...new Set(labels)];
 }
 
-function buildKantoEvolutionNodes(link: RawChainLink, isRoot: boolean): EvolutionNode[] {
+function buildEvolutionNodes(link: RawChainLink, isRoot: boolean): EvolutionNode[] {
   const id = extractIdFromUrl(link.species.url);
 
   // Si es una preevolución bebé (ej. Pichu #172) se promueven sus hijos Kanto como raíz.
   // Si es una evolución posterior (ej. Crobat #169 o Steelix #208) se descarta la rama.
-  if (id < 1 || id > MAX_KANTO_ID) {
+  if (id < 1 || id > MAX_SUPPORTED_ID) {
     return isRoot
-      ? link.evolves_to.flatMap((child) => buildKantoEvolutionNodes(child, true))
+      ? link.evolves_to.flatMap((child) => buildEvolutionNodes(child, true))
       : [];
   }
 
@@ -385,7 +424,7 @@ function buildKantoEvolutionNodes(link: RawChainLink, isRoot: boolean): Evolutio
       name: formatDisplayName(link.species.name),
       sprite: getOfficialArtworkUrl(id),
       conditions: isRoot ? [] : formatEvolutionConditions(link.evolution_details),
-      evolvesTo: link.evolves_to.flatMap((child) => buildKantoEvolutionNodes(child, false)),
+      evolvesTo: link.evolves_to.flatMap((child) => buildEvolutionNodes(child, false)),
     },
   ];
 }
@@ -406,13 +445,15 @@ function pickDescription(species: RawSpecies, era: TypeEra): string {
 }
 
 // --- Funciones públicas del servicio ---
-export async function getKantoPokemonList(options: {
+export async function getPokemonList(options: {
+  region?: string;
   era?: TypeEra;
   search?: string;
   type?: string;
 } = {}) {
   const era = options.era ?? 'gen3';
-  const rawList = await loadRawKantoIndex();
+  const region = resolveRegion(options.region);
+  const rawList = await loadRegionIndex(region);
 
   let items: PokemonSummary[] = rawList.map((pokemon) => {
     const typeIds = getEffectiveTypeIds(pokemon, era);
@@ -447,8 +488,9 @@ export async function getKantoPokemonList(options: {
 
   return {
     era,
-    region: 'Kanto',
-    maxId: MAX_KANTO_ID,
+    region: region.id,
+    regionName: region.name,
+    regions: Object.values(POKEMON_REGIONS),
     total: items.length,
     pokemon: items,
   };
@@ -463,7 +505,7 @@ export async function getPokemonEvolution(idOrName: string) {
     pokemonId: pokemon.id,
     name: formatDisplayName(pokemon.name),
     chainId: chain.id,
-    evolutionChain: buildKantoEvolutionNodes(chain.chain, true),
+    evolutionChain: buildEvolutionNodes(chain.chain, true),
   };
 }
 
@@ -539,21 +581,25 @@ export async function getPokemonDetail(
       damageTaken: matchup.damageTaken,
       recommendations: matchup.recommendations,
     },
-    evolutionChain: buildKantoEvolutionNodes(chain.chain, true),
+    evolutionChain: buildEvolutionNodes(chain.chain, true),
     gameLocation,
   };
 }
 
-// Precarga no bloqueante opcional al iniciar el servidor
+// Alias temporal para compatibilidad con rutas existentes
+export const getKantoPokemonList = getPokemonList;
+
 export function warmUpPokedexCache(): void {
-  loadRawKantoIndex()
-    .then((list) => console.log(`Caché de Pokédex Kanto lista (${list.length} Pokémon).`))
+  loadRegionIndex(POKEMON_REGIONS[DEFAULT_REGION])
+    .then((list) => console.log(`Caché de Pokédex (${DEFAULT_REGION}) lista (${list.length} Pokémon).`))
     .catch((err) => console.warn('Precarga de Pokédex pospuesta:', err instanceof Error ? err.message : err));
 }
 
 export function getPokedexCacheStats() {
   return {
-    indexLoaded: Boolean(rawKantoIndexCache && rawKantoIndexCache.expiresAt > Date.now()),
+    loadedRegions: Array.from(regionIndexCache.entries())
+      .filter(([, entry]) => entry.expiresAt > Date.now())
+      .map(([id]) => id),
     cachedEntries: rawCache.size,
     inFlightRequests: inFlight.size,
     ttlMinutes: CACHE_TTL_MS / 60_000,
