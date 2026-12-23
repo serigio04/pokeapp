@@ -8,7 +8,7 @@ interface Props {
 
 const {
   title,
-  description = 'Guía interactiva de Pokémon Kanto y Rojo Fuego: Pokédex, tabla de tipos, gimnasios y rutas.',
+  description = 'Guía interactiva de Pokémon, Pokédex, tabla de tipos, gimnasios y rutas.',
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
@@ -16,7 +16,7 @@ const currentPath = Astro.url.pathname;
 const navLinks = [
   { href: '/', label: 'Inicio' },
   { href: '/pokedex', label: 'Pokédex' },
-  { href: '/guias/rojo-fuego', label: 'Guía Rojo Fuego' },
+  { href: '/guias', label: 'Guías' },
   { href: '/tipos', label: 'Tabla de Tipos' },
 ];
 
@@ -30,7 +30,7 @@ const isActive = (href: string) =>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
-    <title>{title} | PokéGuía Kanto</title>
+    <title>{title} | PokéGuía</title>
   </head>
   <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased">
     <header class="sticky top-0 z-50 bg-slate-900/90 backdrop-blur border-b border-slate-800">
@@ -100,8 +100,7 @@ const isActive = (href: string) =>
 
     <footer class="border-t border-slate-800 bg-slate-900/50 py-6 mt-12">
       <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
-        <p>PokéGuía Kanto · MVP Generación 1 y Pokémon Rojo Fuego (Gen 3)</p>
-        <p>Datos de especies vía PokeAPI · Guías locales</p>
+        <p>PokéGuía · Pokédex por región, Guías de Juegos y Tabla de Tipos</p>
       </div>
     </footer>
 

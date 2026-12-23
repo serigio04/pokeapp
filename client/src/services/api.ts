@@ -222,6 +222,14 @@ export interface GuideDetail extends GuideSummary {
   tips: GuideTip[];
 }
 
+export interface RegionInfo {
+  id: string;
+  name: string;
+  generation: number;
+  startId: number;
+  endId: number;
+}
+
 async function apiFetch<T>(path: string): Promise<T> {
   const res = await fetch(`${API_BASE_URL}${path}`);
   if (!res.ok) {
@@ -240,20 +248,32 @@ export const api = {
     apiFetch<{ era: TypeEra; types: TypeSummary[] }>(`/types?era=${era}`),
 
   // Pokédex
-  getKantoList: (params?: { era?: TypeEra; search?: string; type?: string }) => {
+  getPokemonList: (params?: {
+    region?: string;
+    era?: TypeEra;
+    search?: string;
+    type?: string;
+  }) => {
     const query = new URLSearchParams();
+    if (params?.region) query.set('region', params.region);
     if (params?.era) query.set('era', params.era);
     if (params?.search) query.set('search', params.search);
     if (params?.type) query.set('type', params.type);
     const qs = query.toString();
+
     return apiFetch<{
       era: TypeEra;
       region: string;
-      maxId: number;
+      regionName: string;
+      regions: RegionInfo[];
       total: number;
       pokemon: PokemonSummary[];
     }>(`/pokedex${qs ? `?${qs}` : ''}`);
   },
+
+  // Alias temporal mientras actualizamos el Home
+  getKantoList: (params?: { era?: TypeEra; search?: string; type?: string }) =>
+    api.getPokemonList({ ...params, region: 'kanto' }),
 
   // Guías
   getGuides: () => apiFetch<{ guides: GuideSummary[] }>('/guides'),

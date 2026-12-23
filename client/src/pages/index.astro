@@ -15,22 +15,22 @@ try {
 
 const modules = [
   {
-    title: 'Pokédex de Kanto',
-    badge: '#001 – #151',
+    title: 'Pokédex',
+    badge: 'Por región',
     description:
-      'Consulta estadísticas base, sprites de Rojo Fuego, líneas evolutivas, debilidades y en qué rutas atrapar cada Pokémon.',
+      'Explora Pokémon filtrando por región, nombre, número o tipo. Consulta estadísticas base, evoluciones, debilidades y ubicaciones.',
     href: '/pokedex',
     accent: 'hover:border-red-500/60',
     cta: 'Explorar Pokédex',
   },
   {
-    title: 'Guía Pokémon Rojo Fuego',
-    badge: `${guidesCount || 1} guía disponible`,
+    title: 'Guías de Juegos',
+    badge: `${guidesCount} ${guidesCount === 1 ? 'guía disponible' : 'guías disponibles'}`,
     description:
-      'Orden de los 8 gimnasios, Alto Mando y Campeón según tu inicial, 37 rutas de Kanto, exclusivos y tips de MO/legendarios.',
-    href: '/guias/rojo-fuego',
+      'Consulta recorridos por título: líderes de gimnasio, Liga Pokémon, encuentros por ruta, exclusivos de versión y tips.',
+    href: '/guias',
     accent: 'hover:border-amber-500/60',
-    cta: 'Abrir Guía',
+    cta: 'Ver Guías',
   },
   {
     title: 'Tabla de Tipos',
@@ -58,11 +58,11 @@ const modules = [
     </div>
 
     <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
-      Tu compañero rápido para <span class="text-red-400">Pokémon Kanto</span>
+      Tu compañero rápido para <span class="text-red-400">Pokémon</span>
     </h1>
 
     <p class="text-slate-400 text-base sm:text-lg">
-      Consulta la Pokédex de los 151 originales, revisa qué llevar a cada gimnasio de Rojo Fuego y calcula fortalezas de tipos al instante desde móvil o PC.
+      Pokédex por región, calculadora de efectividad de tipos y guías completas de juegos en un solo lugar.
     </p>
 
     <!-- Buscador rápido -->
@@ -70,7 +70,7 @@ const modules = [
       <input
         type="search"
         name="search"
-        placeholder="Buscar Pokémon (ej. Pikachu, 25, Gengar)..."
+        placeholder="Buscar Pokémon por nombre o número (ej. Pikachu, 25, Scizor)..."
         class="flex-1 px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-red-500"
       />
       <button
