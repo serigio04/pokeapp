@@ -2,12 +2,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { api, type TypeSummary } from '../services/api';
 
-let initialTypes: TypeSummary[] = [];
+let types: TypeSummary[] = [];
 let loadError = '';
 
 try {
   const res = await api.getTypes('gen3');
-  initialTypes = res.types;
+  types = res.types;
 } catch (err) {
   loadError =
     err instanceof Error ? err.message : 'No se pudo conectar con el backend de tipos.';
@@ -92,14 +92,14 @@ try {
       <div
         id="types-grid"
         class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 gap-2.5"
-        data-initial-types={JSON.stringify(initialTypes)}
+        data-initial-types={JSON.stringify(types)}
       >
-        {initialTypes.map((type) => (
+        {types.map((type) => (
           <button
             type="button"
             data-type-id={type.id}
-            style={`--type-color: ${type.color}`}
-            class="type-btn relative px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white shadow-sm transition-all cursor-pointer opacity-90 hover:opacity-100 hover:scale-[1.02] border-2 border-transparent"
+            style={`background-color: ${type.color}; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);`}
+            class="px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white shadow-sm transition-all cursor-pointer border-2 border-transparent opacity-85 hover:opacity-100 hover:scale-[1.02]"
           >
             {type.name}
           </button>
@@ -186,7 +186,7 @@ try {
   };
 
   let currentEra: TypeEra = 'gen3';
-  let availableTypes: TypeSummary[] = JSON.parse(gridEl.dataset.initialTypes || '[]');
+  let availableTypes: TypeSummary[] = JSON.parse(gridEl.dataset.types || '[]');
   let selectedIds: string[] = [];
 
   function createTypeBadge(type: TypeSummary): HTMLSpanElement {
@@ -201,18 +201,20 @@ try {
 
   function renderTypesGrid() {
     gridEl.innerHTML = '';
+
     for (const type of availableTypes) {
+      const isSelected = selectedIds.includes(type.id);
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.dataset.typeId = type.id;
       btn.textContent = type.name;
-      btn.style.setProperty('--type-color', type.color);
-      btn.className =
-        'type-btn relative px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white shadow-sm transition-all cursor-pointer opacity-90 hover:opacity-100 hover:scale-[1.02] border-2 border-transparent';
-
-      if (selectedIds.includes(type.id)) {
-        btn.classList.add('is-selected');
-      }
+      btn.style.backgroundColor = type.color;
+      btn.style.textShadow = '0 1px 2px rgba(0, 0, 0, 0.5)';
+      btn.className = `px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white shadow-sm transition-all cursor-pointer border-2 ${
+        isSelected
+          ? 'border-white ring-2 ring-white/40 opacity-100 scale-[1.03]'
+          : 'border-transparent opacity-85 hover:opacity-100 hover:scale-[1.02]'
+      }`;
 
       btn.addEventListener('click', () => toggleType(type.id));
       gridEl.appendChild(btn);
