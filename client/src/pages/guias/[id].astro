@@ -1,15 +1,24 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import {getGuideTheme} from '../../utils/guideThemes'
 import { api, type GuideDetail, type TrainerPokemon } from '../../services/api';
+
+export async function getStaticPaths() {
+  const { guides } = await api.getGuides();
+  return guides.map((g) => ({ params: { id: g.id } }));
+}
+
+const { id } = Astro.params;
+const theme = getGuideTheme(id!);
 
 let guide: GuideDetail | null = null;
 let loadError = '';
 
 try {
-  guide = await api.getGuide('rojo-fuego');
+  guide = await api.getGuide(id!);
 } catch (err) {
   loadError =
-    err instanceof Error ? err.message : 'No se pudo cargar la guía de Pokémon Rojo Fuego.';
+    err instanceof Error ? err.message : 'No se pudo cargar la guía del juego.';
 }
 
 const gyms = guide?.gyms ?? [];
@@ -49,8 +58,8 @@ const spriteUrl = (id?: number) =>
 ---
 
 <BaseLayout
-  title="Guía Pokémon Rojo Fuego"
-  description="Guía completa de Pokémon Rojo Fuego: 8 gimnasios, Alto Mando, Campeón, 37 rutas, exclusivos y tips."
+  title={guide ? `Guía ${guide.name}` : 'Guía de Juego'}
+  description={guide?.summary}
 >
   {loadError || !guide ? (
     <div class="p-6 rounded-2xl bg-rose-950/60 border border-rose-800 text-rose-200 text-sm">
@@ -59,12 +68,25 @@ const spriteUrl = (id?: number) =>
   ) : (
     <section class="space-y-6">
       <!-- Encabezado -->
-      <header class="p-6 rounded-2xl bg-gradient-to-br from-red-950/60 via-slate-900 to-slate-900 border border-red-500/30 space-y-3">
+      <a
+        href="/guias"
+        class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-400 hover:text-white transition-colors"
+      >
+        ← Todas las guías
+      </a>
+
+      <header
+        class:list={[
+          'p-6 rounded-2xl bg-gradient-to-br border space-y-3',
+          theme.headerBg,
+          theme.headerBorder,
+        ]}
+      >
         <div class="flex flex-wrap items-center gap-2">
-          <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-red-600 text-white">
+          <span class:list={['px-2.5 py-0.5 rounded-md text-xs font-bold', theme.badgeBg]}>
             Generación {guide.generation}
           </span>
-          <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-800 text-slate-300">
+          <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-900/75 text-slate-200 border border-slate-700/70">
             Región {guide.region}
           </span>
         </div>
@@ -72,7 +94,7 @@ const spriteUrl = (id?: number) =>
           Guía de {guide.name}
         </h1>
         {guide.summary && (
-          <p class="text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed">
+          <p class="text-sm sm:text-base text-slate-200/90 max-w-3xl leading-relaxed">
             {guide.summary}
           </p>
         )}

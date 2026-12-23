@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { api, type GuideSummary } from '../../services/api';
+import { getGuideTheme } from '../../utils/guideThemes';
+
+let guides: GuideSummary[] = [];
+let loadError = '';
+
+try {
+  const res = await api.getGuides();
+  guides = res.guides;
+} catch (err) {
+  loadError =
+    err instanceof Error ? err.message : 'No se pudieron cargar las guías disponibles.';
+}
+---
+
+<BaseLayout
+  title="Guías de Juegos"
+  description="Selecciona un juego de Pokémon para consultar gimnasios, Liga, rutas, exclusivos y tips."
+>
+  <section class="space-y-6">
+    <div class="space-y-2">
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+        Guías de Juegos
+      </h1>
+      <p class="text-sm sm:text-base text-slate-400">
+        Elige un título disponible para ver sus líderes de gimnasio, Liga Pokémon, rutas, exclusivos y secretos.
+      </p>
+    </div>
+
+    {loadError && (
+      <div class="p-4 rounded-xl bg-rose-950/60 border border-rose-800 text-rose-200 text-sm">
+        {loadError}
+      </div>
+    )}
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      {guides.map((guide) => {
+        const theme = getGuideTheme(guide.id);
+        return (
+          <a
+            href={`/guias/${guide.id}`}
+            class:list={[
+              'group flex flex-col justify-between p-6 rounded-2xl bg-gradient-to-br border transition-all',
+              theme.headerBg,
+              theme.headerBorder,
+              theme.cardAccent,
+            ]}
+          >
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class:list={['px-2.5 py-0.5 rounded-md text-xs font-bold', theme.badgeBg]}>
+                  Gen {guide.generation}
+                </span>
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-900/80 text-slate-300 border border-slate-700/70">
+                  {guide.region}
+                </span>
+              </div>
+
+              <h2 class="text-xl font-extrabold text-white group-hover:translate-x-0.5 transition-transform">
+                {guide.name}
+              </h2>
+
+              <p class="text-sm text-slate-300 leading-relaxed">
+                {guide.summary}
+              </p>
+            </div>
+
+            <span class:list={['mt-6 inline-flex items-center gap-1.5 text-sm font-bold', theme.accentText]}>
+              Abrir guía completa <span aria-hidden="true">→</span>
+            </span>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+</BaseLayout>
