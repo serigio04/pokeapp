@@ -137,6 +137,7 @@ const regionIndexPromises = new Map<string, Promise<RawPokemon[]>>();
 const ERA_MAX_GEN: Record<TypeEra, number> = {
   gen1: 1,
   gen3: 3,
+  modern: 9,
 };
 
 const SPECIAL_NAMES: Record<string, string> = {
@@ -168,6 +169,7 @@ const ITEM_LABELS: Record<string, string> = {
 };
 
 const PREFERRED_VERSIONS: Record<TypeEra, string[]> = {
+  modern: ['firered', 'leafgreen', 'emerald', 'red', 'blue'],
   gen3: ['firered', 'leafgreen', 'emerald', 'red', 'blue'],
   gen1: ['red', 'blue', 'yellow', 'firered', 'leafgreen'],
 };

@@ -8,7 +8,7 @@ import {
 const router = Router();
 
 function parseEra(rawEra: unknown): TypeEra {
-  return rawEra === 'gen1' ? 'gen1' : 'gen3';
+  return rawEra === 'gen3' ? 'gen3' : 'modern';
 }
 
 // GET /api/types?era=gen3 (por defecto Rojo Fuego; usa ?era=gen1 para Rojo/Azul/Amarillo)

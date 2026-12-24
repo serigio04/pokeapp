@@ -11,7 +11,7 @@ import type { TypeEra } from '../services/types.services.js';
 const router = Router();
 
 function parseEra(rawEra: unknown): TypeEra {
-  return rawEra === 'gen1' ? 'gen1' : 'gen3';
+  return rawEra === 'gen3' ? 'gen3' : 'modern';
 }
 
 function handleError(res: Response, error: unknown) {

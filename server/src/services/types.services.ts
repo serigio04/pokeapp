@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 
-export type TypeEra = 'gen1' | 'gen3';
+export type TypeEra = 'gen1' | 'gen3' | 'modern';
 
 export interface PokemonTypeData {
   id: string;
@@ -26,6 +26,7 @@ const ALL_TYPES: PokemonTypeData[] = JSON.parse(rawData);
 const ERA_MAX_GEN: Record<TypeEra, number> = {
   gen1: 1, // Rojo, Azul, Amarillo (15 tipos)
   gen3: 3, // Rojo Fuego, Verde Hoja (17 tipos)
+  modern: 9, // Espada, Escudo (18 tipos)
 };
 
 // Reglas específicas de efectividad por era (formato: "atacante->defensor": multiplicador)
@@ -40,6 +41,7 @@ const ERA_OVERRIDES: Record<TypeEra, Record<string, number>> = {
     'ghost->steel': 0.5,
     'dark->steel': 0.5,
   },
+  modern: {},
 };
 
 const toSummary = ({ id, name, color }: PokemonTypeData): TypeSummary => ({
@@ -69,11 +71,11 @@ function getAttackMultiplier(
   return 1;
 }
 
-export function getAllTypes(era: TypeEra = 'gen3'): TypeSummary[] {
+export function getAllTypes(era: TypeEra = 'modern'): TypeSummary[] {
   return getTypesForEra(era).map(toSummary);
 }
 
-export function calculateDefenseMatchup(rawTypeIds: string[], era: TypeEra = 'gen3') {
+export function calculateDefenseMatchup(rawTypeIds: string[], era: TypeEra = 'modern') {
   const eraTypes = getTypesForEra(era);
   const eraMap = new Map(eraTypes.map((t) => [t.id, t]));
 
