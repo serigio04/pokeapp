@@ -3,11 +3,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import EvolutionNode from '../../components/EvolutionNode.astro';
 import { api, type PokemonDetail } from '../../services/api';
 
-export function getStaticPaths() {
-  return Array.from({ length: 151 }, (_, i) => ({
-    params: { id: String(i + 1) },
-  }));
-}
+//export function getStaticPaths() {
+//  return Array.from({ length: 151 }, (_, i) => ({
+//    params: { id: String(i + 1) },
+//  }));
+//}
 
 const { id } = Astro.params;
 const numericId = Number(id);

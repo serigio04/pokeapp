@@ -3,10 +3,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import {getGuideTheme} from '../../utils/guideThemes'
 import { api, type GuideDetail, type TrainerPokemon } from '../../services/api';
 
-export async function getStaticPaths() {
-  const { guides } = await api.getGuides();
-  return guides.map((g) => ({ params: { id: g.id } }));
-}
+//export async function getStaticPaths() {
+//  const { guides } = await api.getGuides();
+//  return guides.map((g) => ({ params: { id: g.id } }));
+//}
 
 const { id } = Astro.params;
 const theme = getGuideTheme(id!);
