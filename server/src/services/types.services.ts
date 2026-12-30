@@ -1,24 +1,12 @@
 import { readFileSync } from 'node:fs';
 
-export type TypeEra = 'gen1' | 'gen3' | 'modern';
-
-export interface PokemonTypeData {
-  id: string;
-  name: string;
-  color: string;
-  introducedIn: number;
-  attack: {
-    double: string[];
-    half: string[];
-    zero: string[];
-  };
-}
-
-export interface TypeSummary {
-  id: string;
-  name: string;
-  color: string;
-}
+import type { 
+  TypeEra, 
+  PokemonTypeData, 
+  TypeSummary,
+  DamageTakenBreakdown,
+  DefenseMatchupResult
+} from '../interfaces/types.interface.js';
 
 const rawData = readFileSync(new URL('../data/types.json', import.meta.url), 'utf-8');
 const ALL_TYPES: PokemonTypeData[] = JSON.parse(rawData);
@@ -75,7 +63,10 @@ export function getAllTypes(era: TypeEra = 'modern'): TypeSummary[] {
   return getTypesForEra(era).map(toSummary);
 }
 
-export function calculateDefenseMatchup(rawTypeIds: string[], era: TypeEra = 'modern') {
+export function calculateDefenseMatchup(
+  rawTypeIds: string[],
+  era: TypeEra = 'modern'
+): DefenseMatchupResult {
   const eraTypes = getTypesForEra(era);
   const eraMap = new Map(eraTypes.map((t) => [t.id, t]));
 
@@ -93,13 +84,13 @@ export function calculateDefenseMatchup(rawTypeIds: string[], era: TypeEra = 'mo
     return found;
   });
 
-  const damageTaken = {
-    x4: [] as TypeSummary[],
-    x2: [] as TypeSummary[],
-    x1: [] as TypeSummary[],
-    x0_5: [] as TypeSummary[],
-    x0_25: [] as TypeSummary[],
-    x0: [] as TypeSummary[],
+  const damageTaken: DamageTakenBreakdown = {
+    x4: [],
+    x2: [],
+    x1: [],
+    x0_5: [],
+    x0_25: [],
+    x0: [],
   };
 
   for (const attacker of eraTypes) {
