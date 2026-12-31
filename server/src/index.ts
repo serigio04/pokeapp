@@ -5,7 +5,7 @@ import cors from 'cors';
 import typesRoutes from './routes/types.routes.js';
 import guidesRoutes from './routes/guides.routes.js';
 import pokedexRoutes from './routes/pokedex.routes.js';
-import { warmUpPokedexCache } from './services/pokedex.services.js';
+import { warmUpPokedexCache } from './clients/pokedex.client.js';
 
 const app = express();
 
