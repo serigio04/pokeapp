@@ -3,10 +3,11 @@ import {
   getPokemonList,
   getPokemonDetail,
   getPokemonEvolution,
-  getPokedexCacheStats,
-  PokedexError,
 } from '../services/pokedex.services.js';
-import type { TypeEra } from '../services/types.services.js';
+
+import { getPokedexCacheStats, PokedexError } from '../clients/pokedex.client.js';
+
+import type { TypeEra } from '../interfaces/types.interface.js';
 
 const router = Router();
 

@@ -1,9 +1,12 @@
 import { Router } from 'express';
+
+// imports de servicios
 import {
   getAllTypes,
   calculateDefenseMatchup,
-  type TypeEra,
 } from '../services/types.services.js';
+
+import type { TypeEra } from '../interfaces/types.interface.js';
 
 const router = Router();
 
