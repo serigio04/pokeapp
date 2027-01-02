@@ -9,6 +9,8 @@ import type {
   RegionConfig,
 } from '../interfaces/pokedex.interface.js';
 
+import type { PokemonGameAvailability } from '../interfaces/guides.interface.js';
+
 //import de constantes
 import {
   ERA_MAX_GEN,
@@ -43,7 +45,6 @@ import { calculateDefenseMatchup, getAllTypes} from './types.services.js';
 
 import {
   getPokemonLocationsById,
-  type PokemonGameAvailability,
 } from './guides.services.js';
 
 function getEffectiveTypeIds(pokemon: RawPokemon, era: TypeEra): string[] {
